@@ -1,0 +1,577 @@
+<title>SocialBoom Admin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=DM+Sans:wght@400;500;600;700&display=swap">
+
+<style>
+:root {
+  --bg: #0A0A0C;
+  --bg-sidebar: #111114;
+  --bg-card: #16161A;
+  --bg-card-alt: #1C1C21;
+  --bg-input: #1E1E24;
+  --text: #F5F0E8;
+  --text-muted: #8A8680;
+  --text-dim: #5A5856;
+  --accent: #FF4D4D;
+  --accent-glow: rgba(255,77,77,0.12);
+  --secondary: #7A8B6F;
+  --secondary-glow: rgba(122,139,111,0.12);
+  --gold: #D4A853;
+  --green: #34D399;
+  --green-bg: rgba(52,211,153,0.1);
+  --amber: #FBBF24;
+  --amber-bg: rgba(251,191,36,0.1);
+  --red: #F87171;
+  --red-bg: rgba(248,113,113,0.1);
+  --blue: #60A5FA;
+  --blue-bg: rgba(96,165,250,0.1);
+  --purple: #A78BFA;
+  --purple-bg: rgba(167,139,250,0.1);
+  --border: rgba(245,240,232,0.07);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --sidebar-w: 240px;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #F5F3F0; --bg-sidebar: #FFFFFF; --bg-card: #FFFFFF; --bg-card-alt: #F9F8F6;
+    --bg-input: #F0EEEB; --text: #1A1A1A; --text-muted: #6B6860; --text-dim: #9A9590;
+    --accent: #D93636; --accent-glow: rgba(217,54,54,0.08);
+    --secondary: #5A7348; --secondary-glow: rgba(90,115,72,0.08);
+    --gold: #B8913A; --green: #16A34A; --green-bg: rgba(22,163,74,0.08);
+    --amber: #D97706; --amber-bg: rgba(217,119,6,0.08);
+    --red: #DC2626; --red-bg: rgba(220,38,38,0.08);
+    --blue: #2563EB; --blue-bg: rgba(37,99,235,0.08);
+    --purple: #7C3AED; --purple-bg: rgba(124,58,237,0.08);
+    --border: rgba(26,26,26,0.1);
+  }
+}
+:root[data-theme="light"] {
+  --bg: #F5F3F0; --bg-sidebar: #FFFFFF; --bg-card: #FFFFFF; --bg-card-alt: #F9F8F6;
+  --bg-input: #F0EEEB; --text: #1A1A1A; --text-muted: #6B6860; --text-dim: #9A9590;
+  --accent: #D93636; --accent-glow: rgba(217,54,54,0.08);
+  --secondary: #5A7348; --secondary-glow: rgba(90,115,72,0.08);
+  --gold: #B8913A; --green: #16A34A; --green-bg: rgba(22,163,74,0.08);
+  --amber: #D97706; --amber-bg: rgba(217,119,6,0.08);
+  --red: #DC2626; --red-bg: rgba(220,38,38,0.08);
+  --blue: #2563EB; --blue-bg: rgba(37,99,235,0.08);
+  --purple: #7C3AED; --purple-bg: rgba(124,58,237,0.08);
+  --border: rgba(26,26,26,0.1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: var(--font-body); line-height: 1.5;
+  display: flex; min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sidebar {
+  width: var(--sidebar-w); flex-shrink: 0;
+  background: var(--bg-sidebar); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  position: fixed; top: 0; left: 0; bottom: 0; z-index: 50;
+}
+.sidebar-logo { padding: 1.5rem 1.25rem; font-family: var(--font-display); font-weight: 900; font-size: 1.25rem; border-bottom: 1px solid var(--border); }
+.sidebar-logo span { color: var(--accent); }
+.sidebar-nav { flex: 1; padding: 1rem 0.75rem; display: flex; flex-direction: column; gap: 0.2rem; overflow-y: auto; }
+.nav-group-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-dim); padding: 1rem 0.75rem 0.4rem; }
+.nav-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.75rem; border-radius: 0.5rem; color: var(--text-muted); text-decoration: none; font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: background 0.15s, color 0.15s; }
+.nav-item:hover { background: var(--bg-card-alt); color: var(--text); }
+.nav-item.active { background: var(--accent-glow); color: var(--accent); }
+.nav-item .icon { width: 1.4rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.nav-badge { margin-left: auto; background: var(--accent); color: #fff; font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 1rem; min-width: 1.4rem; text-align: center; }
+.sidebar-footer { padding: 1rem 1.25rem; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 0.75rem; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+.sidebar-footer .user-name { font-size: 0.85rem; font-weight: 600; }
+.sidebar-footer .user-role { font-size: 0.7rem; color: var(--text-muted); }
+
+.main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; }
+
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; border-bottom: 1px solid var(--border); background: var(--bg-sidebar); position: sticky; top: 0; z-index: 40; }
+.topbar h1 { font-size: 1.15rem; font-weight: 700; }
+.topbar-actions { display: flex; align-items: center; gap: 1rem; }
+.search-box { background: var(--bg-input); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.5rem 0.85rem; color: var(--text); font-family: var(--font-body); font-size: 0.85rem; outline: none; width: 220px; transition: border-color 0.2s; }
+.search-box::placeholder { color: var(--text-dim); }
+.search-box:focus { border-color: var(--accent); }
+.notif-btn { width: 36px; height: 36px; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--bg-input); color: var(--text-muted); cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center; transition: border-color 0.2s; }
+.notif-btn:hover { border-color: var(--accent); }
+.notif-btn .dot { position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; }
+
+.content { padding: 2rem; flex: 1; overflow-y: auto; }
+
+.stat-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+.stat-tile { background: var(--bg-card); border: 1px solid var(--border); border-radius: 0.75rem; padding: 1.25rem 1.5rem; }
+.stat-tile .st-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.5rem; }
+.stat-tile .st-row { display: flex; align-items: baseline; gap: 0.75rem; }
+.stat-tile .st-value { font-size: 2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat-tile .st-change { font-size: 0.78rem; font-weight: 600; display: flex; align-items: center; gap: 0.2rem; }
+.st-up { color: var(--green); }
+.st-down { color: var(--red); }
+.stat-tile .st-spark { margin-top: 0.75rem; height: 32px; display: flex; align-items: flex-end; gap: 3px; }
+.st-spark .bar { flex: 1; border-radius: 2px 2px 0 0; }
+
+.section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.section-head h2 { font-size: 1rem; font-weight: 700; }
+.section-head .tabs { display: flex; gap: 0; }
+.tab-btn { padding: 0.45rem 1rem; border: 1px solid var(--border); background: transparent; color: var(--text-muted); font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+.tab-btn:first-child { border-radius: 0.4rem 0 0 0.4rem; }
+.tab-btn:last-child { border-radius: 0 0.4rem 0.4rem 0; }
+.tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tab-btn:not(.active):hover { background: var(--bg-card-alt); color: var(--text); }
+
+.table-wrap { background: var(--bg-card); border: 1px solid var(--border); border-radius: 0.75rem; overflow: hidden; margin-bottom: 2rem; }
+table { width: 100%; border-collapse: collapse; }
+thead th { text-align: left; padding: 0.85rem 1.25rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); border-bottom: 1px solid var(--border); background: var(--bg-card-alt); }
+tbody td { padding: 0.85rem 1.25rem; font-size: 0.88rem; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr { transition: background 0.1s; }
+tbody tr:hover { background: var(--bg-card-alt); }
+.cell-name { font-weight: 600; }
+.cell-sub { color: var(--text-muted); font-size: 0.78rem; }
+.cell-platform { display: inline-flex; align-items: center; gap: 0.35rem; background: var(--bg-card-alt); border-radius: 1rem; padding: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: 600; }
+
+.status { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.7rem; border-radius: 1rem; font-size: 0.75rem; font-weight: 600; }
+.status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+.status-pending { background: var(--amber-bg); color: var(--amber); }
+.status-pending::before { background: var(--amber); }
+.status-approved { background: var(--green-bg); color: var(--green); }
+.status-approved::before { background: var(--green); }
+.status-rejected { background: var(--red-bg); color: var(--red); }
+.status-rejected::before { background: var(--red); }
+.status-active { background: var(--blue-bg); color: var(--blue); }
+.status-active::before { background: var(--blue); }
+.status-sent { background: var(--purple-bg); color: var(--purple); }
+.status-sent::before { background: var(--purple); }
+
+.act-btn { padding: 0.35rem 0.75rem; border-radius: 0.4rem; border: 1px solid var(--border); background: transparent; color: var(--text-muted); font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+.act-btn:hover { border-color: var(--accent); color: var(--accent); }
+.act-btn.approve { border-color: var(--green); color: var(--green); }
+.act-btn.approve:hover { background: var(--green-bg); }
+.act-btn.reject { border-color: var(--red); color: var(--red); }
+.act-btn.reject:hover { background: var(--red-bg); }
+.act-group { display: flex; gap: 0.4rem; }
+
+.two-col { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; }
+
+.campaign-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.campaign-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 0.75rem; padding: 1.1rem 1.25rem; display: flex; align-items: center; gap: 1rem; transition: border-color 0.15s; }
+.campaign-item:hover { border-color: var(--text-dim); }
+.camp-color { width: 40px; height: 40px; border-radius: 0.5rem; flex-shrink: 0; }
+.camp-info { flex: 1; }
+.camp-info h4 { font-size: 0.9rem; font-weight: 700; }
+.camp-info p { font-size: 0.78rem; color: var(--text-muted); }
+.camp-meta { text-align: right; }
+.camp-meta .camp-budget { font-size: 0.85rem; font-weight: 700; }
+.camp-meta .camp-date { font-size: 0.72rem; color: var(--text-muted); }
+
+.activity-list { display: flex; flex-direction: column; gap: 0; }
+.activity-item { display: flex; gap: 0.75rem; padding: 0.85rem 0; border-bottom: 1px solid var(--border); }
+.activity-item:last-child { border-bottom: none; }
+.act-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 0.4rem; flex-shrink: 0; }
+.act-text { font-size: 0.85rem; }
+.act-text strong { font-weight: 600; }
+.act-time { font-size: 0.72rem; color: var(--text-dim); margin-top: 0.15rem; }
+
+/* INVITE CARDS */
+.invite-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+.invite-card { border-radius: 1rem; padding: 2rem; border: 1px solid var(--border); position: relative; overflow: hidden; }
+.invite-card.creator-invite {
+  background: linear-gradient(135deg, var(--bg-card) 0%, color-mix(in srgb, var(--accent-glow) 80%, var(--bg-card)) 100%);
+  border-color: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.invite-card.brand-invite {
+  background: linear-gradient(135deg, var(--bg-card) 0%, color-mix(in srgb, var(--secondary-glow) 80%, var(--bg-card)) 100%);
+  border-color: color-mix(in srgb, var(--secondary) 20%, transparent);
+}
+.invite-badge { display: inline-block; padding: 0.3rem 0.85rem; border-radius: 2rem; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.25rem; }
+.creator-invite .invite-badge { background: var(--accent); color: #fff; }
+.brand-invite .invite-badge { background: var(--secondary); color: #fff; }
+.invite-card h3 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 900; margin-bottom: 0.5rem; }
+.invite-card > p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.5rem; line-height: 1.6; }
+.invite-card form { display: flex; flex-direction: column; gap: 0.85rem; }
+.invite-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+.invite-card input, .invite-card select, .invite-card textarea {
+  background: color-mix(in srgb, var(--bg) 70%, var(--bg-card));
+  border: 1px solid var(--border); border-radius: 0.5rem;
+  padding: 0.7rem 0.85rem; color: var(--text); font-family: var(--font-body);
+  font-size: 0.85rem; outline: none; transition: border-color 0.2s; width: 100%;
+}
+.invite-card input::placeholder, .invite-card textarea::placeholder { color: var(--text-dim); }
+.invite-card input:focus, .invite-card select:focus, .invite-card textarea:focus { border-color: var(--accent); }
+.brand-invite input:focus, .brand-invite select:focus, .brand-invite textarea:focus { border-color: var(--secondary); }
+.invite-card textarea { resize: vertical; min-height: 60px; }
+.invite-card select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A8680' fill='none' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.85rem center; }
+.invite-card select option { background: var(--bg-card); color: var(--text); }
+.invite-submit { padding: 0.75rem 1.5rem; border: none; border-radius: 2rem; font-family: var(--font-body); font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; color: #fff; margin-top: 0.25rem; }
+.creator-invite .invite-submit { background: var(--accent); }
+.creator-invite .invite-submit:hover { transform: translateY(-2px); box-shadow: 0 4px 16px var(--accent-glow); }
+.brand-invite .invite-submit { background: var(--secondary); }
+.brand-invite .invite-submit:hover { transform: translateY(-2px); box-shadow: 0 4px 16px var(--secondary-glow); }
+
+/* SENT INVITES TABLE */
+.invite-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-bottom: 2rem; }
+.inv-stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 0.75rem; padding: 1.1rem 1.25rem; display: flex; align-items: center; gap: 1rem; }
+.inv-stat-icon { width: 40px; height: 40px; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.inv-stat-val { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.inv-stat-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.15rem; }
+
+@media (max-width: 1024px) {
+  .stat-tiles, .invite-stats { grid-template-columns: repeat(2, 1fr); }
+  .two-col, .invite-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+  .stat-tiles, .invite-stats { grid-template-columns: 1fr; }
+  .invite-grid { grid-template-columns: 1fr; }
+  .invite-row { grid-template-columns: 1fr; }
+  .table-wrap { overflow-x: auto; }
+  table { min-width: 700px; }
+}
+</style>
+
+<div class="sidebar">
+  <div class="sidebar-logo">social<span>boom</span></div>
+  <nav class="sidebar-nav">
+    <div class="nav-group-label">Ana Menu</div>
+    <a class="nav-item active" onclick="showPage('dashboard')"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span> Dashboard</a>
+    <a class="nav-item" onclick="showPage('creators')"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> Creator Basvurulari <span class="nav-badge">12</span></a>
+    <a class="nav-item" onclick="showPage('brands')"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span> Marka Basvurulari <span class="nav-badge">5</span></a>
+    <a class="nav-item" onclick="showPage('campaigns')"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span> Kampanyalar</a>
+    <a class="nav-item" onclick="showPage('invites')"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span> Davet Gonder</a>
+    <a class="nav-item" onclick="showPage('markalar')"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span> Markalar</a>
+
+    <div class="nav-group-label">Yonetim</div>
+    <a class="nav-item"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Creator Havuzu</a>
+    <a class="nav-item"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Raporlar</a>
+    <a class="nav-item"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> Ayarlar</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="avatar">FS</div>
+    <div>
+      <div class="user-name">Feyza Senyurt</div>
+      <div class="user-role">Admin</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="topbar">
+    <h1 id="pageTitle">Dashboard</h1>
+    <div class="topbar-actions">
+      <input type="text" class="search-box" placeholder="Ara...">
+      <button class="notif-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="dot"></span></button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="content" id="page-dashboard">
+    <div class="stat-tiles">
+      <div class="stat-tile"><div class="st-label">Toplam Basvuru</div><div class="st-row"><div class="st-value">47</div><div class="st-change st-up">&#9650; 18%</div></div><div class="st-spark" id="spark1"></div></div>
+      <div class="stat-tile"><div class="st-label">Aktif Kampanya</div><div class="st-row"><div class="st-value">8</div><div class="st-change st-up">&#9650; 2</div></div><div class="st-spark" id="spark2"></div></div>
+      <div class="stat-tile"><div class="st-label">Onay Bekleyen</div><div class="st-row"><div class="st-value">17</div><div class="st-change" style="color:var(--amber);">&#9679; acil</div></div><div class="st-spark" id="spark3"></div></div>
+      <div class="stat-tile"><div class="st-label">Bu Ayin Geliri</div><div class="st-row"><div class="st-value">&#8378;284K</div><div class="st-change st-up">&#9650; 32%</div></div><div class="st-spark" id="spark4"></div></div>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="section-head"><h2>Son Basvurular</h2><div class="tabs"><button class="tab-btn active">Tumu</button><button class="tab-btn">Creator</button><button class="tab-btn">Marka</button></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Basvuran</th><th>Tur</th><th>Tarih</th><th>Durum</th><th>Islem</th></tr></thead><tbody>
+          <tr><td><div class="cell-name">Elif Karaca</div><div class="cell-sub">@elifkrc &middot; 125K</div></td><td><span class="cell-platform">Creator</span></td><td>12 Kas</td><td><span class="status status-pending">Bekliyor</span></td><td><div class="act-group"><button class="act-btn approve" onclick="this.closest('tr').querySelector('.status').className='status status-approved';this.closest('tr').querySelector('.status').textContent='Onaylandi'">Onayla</button><button class="act-btn reject">Reddet</button></div></td></tr>
+          <tr><td><div class="cell-name">TechStart A.S.</div><div class="cell-sub">E-Ticaret &middot; 50-150K TL</div></td><td><span class="cell-platform">Marka</span></td><td>11 Kas</td><td><span class="status status-pending">Bekliyor</span></td><td><div class="act-group"><button class="act-btn approve" onclick="this.closest('tr').querySelector('.status').className='status status-approved';this.closest('tr').querySelector('.status').textContent='Onaylandi'">Onayla</button><button class="act-btn reject">Reddet</button></div></td></tr>
+          <tr><td><div class="cell-name">Selin Dogan</div><div class="cell-sub">@selindgn &middot; 340K</div></td><td><span class="cell-platform">Creator</span></td><td>10 Kas</td><td><span class="status status-approved">Onaylandi</span></td><td><button class="act-btn">Detay</button></td></tr>
+          <tr><td><div class="cell-name">FreshBite Gida</div><div class="cell-sub">Gida &middot; 150-500K TL</div></td><td><span class="cell-platform">Marka</span></td><td>9 Kas</td><td><span class="status status-approved">Onaylandi</span></td><td><button class="act-btn">Detay</button></td></tr>
+          <tr><td><div class="cell-name">Burak Yilmaz</div><div class="cell-sub">@burakyilmz &middot; 45K</div></td><td><span class="cell-platform">Creator</span></td><td>8 Kas</td><td><span class="status status-rejected">Reddedildi</span></td><td><button class="act-btn">Detay</button></td></tr>
+        </tbody></table></div>
+      </div>
+      <div>
+        <div class="section-head"><h2>Aktif Kampanyalar</h2></div>
+        <div class="campaign-list">
+          <div class="campaign-item"><div class="camp-color" style="background:linear-gradient(135deg,#C2185B,#F48FB1)"></div><div class="camp-info"><h4>Lumiere &mdash; Red Rouge</h4><p>3 creator &middot; TikTok, Reels</p></div><div class="camp-meta"><div class="camp-budget">&#8378;85K</div><div class="camp-date">Kas 2026</div></div></div>
+          <div class="campaign-item"><div class="camp-color" style="background:linear-gradient(135deg,#B71C1C,#FF5722)"></div><div class="camp-info"><h4>Doritos &mdash; Storm</h4><p>2 creator &middot; Reels</p></div><div class="camp-meta"><div class="camp-budget">&#8378;120K</div><div class="camp-date">Kas 2026</div></div></div>
+          <div class="campaign-item"><div class="camp-color" style="background:linear-gradient(135deg,#FF6F00,#FFD54F)"></div><div class="camp-info"><h4>Fanta &mdash; Kis</h4><p>1 creator &middot; TikTok</p></div><div class="camp-meta"><div class="camp-budget">&#8378;45K</div><div class="camp-date">Eki 2026</div></div></div>
+          <div class="campaign-item"><div class="camp-color" style="background:linear-gradient(135deg,#1B5E20,#81C784)"></div><div class="camp-info"><h4>Starbucks &mdash; Dondurma</h4><p>2 creator &middot; TikTok, Stories</p></div><div class="camp-meta"><div class="camp-budget">&#8378;95K</div><div class="camp-date">Kas 2026</div></div></div>
+        </div>
+        <div class="section-head" style="margin-top:2rem"><h2>Son Aktiviteler</h2></div>
+        <div class="activity-list">
+          <div class="activity-item"><div class="act-dot" style="background:var(--green)"></div><div><div class="act-text"><strong>Selin Dogan</strong> basvurusu onaylandi</div><div class="act-time">2 saat once</div></div></div>
+          <div class="activity-item"><div class="act-dot" style="background:var(--accent)"></div><div><div class="act-text"><strong>Lumiere</strong> kampanyasi yayinda</div><div class="act-time">5 saat once</div></div></div>
+          <div class="activity-item"><div class="act-dot" style="background:var(--amber)"></div><div><div class="act-text"><strong>TechStart</strong> yeni basvuru</div><div class="act-time">8 saat once</div></div></div>
+          <div class="activity-item"><div class="act-dot" style="background:var(--purple)"></div><div><div class="act-text">Creator daveti gonderildi: <strong>@aysefit</strong></div><div class="act-time">1 gun once</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREATORS PAGE -->
+  <div class="content" id="page-creators" style="display:none">
+    <div class="section-head"><h2>Creator / Influencer Basvurulari</h2><div class="tabs"><button class="tab-btn active">Bekleyen (12)</button><button class="tab-btn">Onaylanan</button><button class="tab-btn">Reddedilen</button></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Creator</th><th>Platform</th><th>Takipci</th><th>Kategori</th><th>Tarih</th><th>Durum</th><th>Islem</th></tr></thead><tbody>
+      <tr><td><div class="cell-name">Elif Karaca</div><div class="cell-sub">@elifkrc</div></td><td>Instagram, TikTok</td><td>125K</td><td>Moda</td><td>12 Kas</td><td><span class="status status-pending">Bekliyor</span></td><td><div class="act-group"><button class="act-btn approve">Onayla</button><button class="act-btn reject">Reddet</button></div></td></tr>
+      <tr><td><div class="cell-name">Merve Aksoy</div><div class="cell-sub">@merveaksoy</div></td><td>TikTok</td><td>210K</td><td>Guzellik</td><td>7 Kas</td><td><span class="status status-pending">Bekliyor</span></td><td><div class="act-group"><button class="act-btn approve">Onayla</button><button class="act-btn reject">Reddet</button></div></td></tr>
+      <tr><td><div class="cell-name">Ahmet Celik</div><div class="cell-sub">@ahmetcelik</div></td><td>YouTube, Instagram</td><td>580K</td><td>Teknoloji</td><td>6 Kas</td><td><span class="status status-pending">Bekliyor</span></td><td><div class="act-group"><button class="act-btn approve">Onayla</button><button class="act-btn reject">Reddet</button></div></td></tr>
+      <tr><td><div class="cell-name">Can Ozturk</div><div class="cell-sub">@canozturk</div></td><td>TikTok, YouTube</td><td>1.2M</td><td>Eglence</td><td>4 Kas</td><td><span class="status status-pending">Bekliyor</span></td><td><div class="act-group"><button class="act-btn approve">Onayla</button><button class="act-btn reject">Reddet</button></div></td></tr>
+      <tr><td><div class="cell-name">Selin Dogan</div><div class="cell-sub">@selindgn</div></td><td>Instagram, TikTok</td><td>340K</td><td>Yasam</td><td>10 Kas</td><td><span class="status status-approved">Onaylandi</span></td><td><button class="act-btn">Detay</button></td></tr>
+    </tbody></table></div>
+  </div>
+
+  <!-- BRANDS PAGE -->
+  <div class="content" id="page-brands" style="display:none">
+    <div class="section-head"><h2>Marka / Isletme Basvurulari</h2><div class="tabs"><button class="tab-btn active">Bekleyen (5)</button><button class="tab-btn">Onaylanan</button><button class="tab-btn">Reddedilen</button></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Marka</th><th>Yetkili</th><th>Sektor</th><th>Butce</th><th>Tarih</th><th>Durum</th><th>Islem</th></tr></thead><tbody>
+      <tr><td><div class="cell-name">TechStart A.S.</div></td><td>Emre Yildirim</td><td>E-Ticaret</td><td>50K-150K TL</td><td>11 Kas</td><td><span class="status status-pending">Bekliyor</span></td><td><div class="act-group"><button class="act-btn approve">Onayla</button><button class="act-btn reject">Reddet</button></div></td></tr>
+      <tr><td><div class="cell-name">GlowUp Kozmetik</div></td><td>Ayse Demir</td><td>Guzellik</td><td>150K-500K TL</td><td>9 Kas</td><td><span class="status status-pending">Bekliyor</span></td><td><div class="act-group"><button class="act-btn approve">Onayla</button><button class="act-btn reject">Reddet</button></div></td></tr>
+      <tr><td><div class="cell-name">FreshBite Gida</div></td><td>Ali Sahin</td><td>Gida</td><td>150K-500K TL</td><td>9 Kas</td><td><span class="status status-approved">Onaylandi</span></td><td><button class="act-btn">Detay</button></td></tr>
+    </tbody></table></div>
+  </div>
+
+  <!-- CAMPAIGNS PAGE -->
+  <div class="content" id="page-campaigns" style="display:none">
+    <div class="section-head"><h2>Kampanya Yonetimi</h2><div class="tabs"><button class="tab-btn active">Aktif (8)</button><button class="tab-btn">Tamamlanan</button><button class="tab-btn">Taslak</button></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Kampanya</th><th>Marka</th><th>Creator</th><th>Mecra</th><th>Butce</th><th>Durum</th><th>Ilerleme</th></tr></thead><tbody>
+      <tr><td><div class="cell-name">Red Rouge Lansman</div></td><td>Lumiere</td><td>3 creator</td><td>TikTok, Reels</td><td>&#8378;85K</td><td><span class="status status-active">Aktif</span></td><td><div style="background:var(--bg-card-alt);border-radius:4px;height:6px;width:100px"><div style="background:var(--green);border-radius:4px;height:6px;width:70%"></div></div></td></tr>
+      <tr><td><div class="cell-name">Storm Lansman</div></td><td>Doritos</td><td>2 creator</td><td>Reels</td><td>&#8378;120K</td><td><span class="status status-active">Aktif</span></td><td><div style="background:var(--bg-card-alt);border-radius:4px;height:6px;width:100px"><div style="background:var(--green);border-radius:4px;height:6px;width:45%"></div></div></td></tr>
+      <tr><td><div class="cell-name">Kis Kampanyasi</div></td><td>Fanta</td><td>1 creator</td><td>TikTok</td><td>&#8378;45K</td><td><span class="status status-active">Aktif</span></td><td><div style="background:var(--bg-card-alt);border-radius:4px;height:6px;width:100px"><div style="background:var(--amber);border-radius:4px;height:6px;width:30%"></div></div></td></tr>
+      <tr><td><div class="cell-name">Dondurma Lansman</div></td><td>Starbucks</td><td>2 creator</td><td>TikTok, Stories</td><td>&#8378;95K</td><td><span class="status status-active">Aktif</span></td><td><div style="background:var(--bg-card-alt);border-radius:4px;height:6px;width:100px"><div style="background:var(--green);border-radius:4px;height:6px;width:85%"></div></div></td></tr>
+      <tr><td><div class="cell-name">Istanbul Lansman</div></td><td>Yandex Go</td><td>1 creator</td><td>Reels</td><td>&#8378;60K</td><td><span class="status status-approved">Tamamlandi</span></td><td><div style="background:var(--bg-card-alt);border-radius:4px;height:6px;width:100px"><div style="background:var(--green);border-radius:4px;height:6px;width:100%"></div></div></td></tr>
+    </tbody></table></div>
+  </div>
+
+  <!-- INVITES PAGE -->
+  <div class="content" id="page-invites" style="display:none">
+    <div class="invite-stats">
+      <div class="inv-stat">
+        <div class="inv-stat-icon" style="background:var(--purple-bg)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="inv-stat-val">34</div><div class="inv-stat-label">Toplam Davet</div></div>
+      </div>
+      <div class="inv-stat">
+        <div class="inv-stat-icon" style="background:var(--green-bg)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div><div class="inv-stat-val">21</div><div class="inv-stat-label">Kabul Edilen</div></div>
+      </div>
+      <div class="inv-stat">
+        <div class="inv-stat-icon" style="background:var(--amber-bg)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div><div class="inv-stat-val">8</div><div class="inv-stat-label">Yanit Bekleyen</div></div>
+      </div>
+    </div>
+
+    <div class="invite-grid">
+      <div class="invite-card creator-invite">
+        <div class="invite-badge">Creator Daveti</div>
+        <h3>Creator / Influencer Davet Et</h3>
+        <p>Havuzunuza eklemek istediginiz icerik ureticilerine davet gonderin. Onaylanan davetler otomatik olarak creator havuzuna eklenir.</p>
+        <form onsubmit="event.preventDefault();this.querySelector('.invite-submit').textContent='Davet Gonderildi!';this.querySelector('.invite-submit').style.opacity='0.7'">
+          <div class="invite-row">
+            <input type="text" placeholder="Ad Soyad" required>
+            <input type="email" placeholder="E-posta" required>
+          </div>
+          <div class="invite-row">
+            <input type="text" placeholder="Instagram @kullaniciadi">
+            <input type="text" placeholder="TikTok @kullaniciadi">
+          </div>
+          <div class="invite-row">
+            <input type="text" placeholder="Takipci Sayisi (toplam)">
+            <select>
+              <option value="" disabled selected>Icerik Kategorisi</option>
+              <option>Yasam / Lifestyle</option>
+              <option>Moda &amp; Guzellik</option>
+              <option>Yemek</option>
+              <option>Teknoloji</option>
+              <option>Spor &amp; Fitness</option>
+              <option>Eglence</option>
+              <option>Egitim</option>
+              <option>Seyahat</option>
+            </select>
+          </div>
+          <textarea placeholder="Davet notu (opsiyonel)..."></textarea>
+          <button type="submit" class="invite-submit">Davet Gonder</button>
+        </form>
+      </div>
+
+      <div class="invite-card brand-invite">
+        <div class="invite-badge">Marka Daveti</div>
+        <h3>Marka / Isletme Davet Et</h3>
+        <p>Birlikte calismak istediginiz markalara ve isletmelere is birligi daveti gonderin. Butce ve kampanya detaylarini belirtin.</p>
+        <form onsubmit="event.preventDefault();this.querySelector('.invite-submit').textContent='Davet Gonderildi!';this.querySelector('.invite-submit').style.opacity='0.7'">
+          <div class="invite-row">
+            <input type="text" placeholder="Firma / Marka Adi" required>
+            <input type="text" placeholder="Yetkili Ad Soyad" required>
+          </div>
+          <div class="invite-row">
+            <input type="email" placeholder="E-posta" required>
+            <input type="tel" placeholder="Telefon">
+          </div>
+          <div class="invite-row">
+            <select>
+              <option value="" disabled selected>Sektor</option>
+              <option>E-Ticaret</option>
+              <option>Gida &amp; Icecek</option>
+              <option>Moda &amp; Guzellik</option>
+              <option>Teknoloji</option>
+              <option>Saglik</option>
+              <option>Finans</option>
+              <option>Turizm</option>
+            </select>
+            <select>
+              <option value="" disabled selected>Onerilen Butce</option>
+              <option>10.000 - 50.000 TL</option>
+              <option>50.000 - 150.000 TL</option>
+              <option>150.000 - 500.000 TL</option>
+              <option>500.000 TL +</option>
+            </select>
+          </div>
+          <textarea placeholder="Davet mesaji (opsiyonel)..."></textarea>
+          <button type="submit" class="invite-submit">Davet Gonder</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- CREATOR MAIL LISTESI -->
+    <div class="section-head"><h2>Icerik Ureticileri Mail Listesi</h2><div class="tabs"><button class="tab-btn active">Tumu (18)</button><button class="tab-btn">Aktif</button><button class="tab-btn">Pasif</button></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Ad Soyad</th><th>E-posta</th><th>Platform</th><th>Takipci</th><th>Kategori</th><th>Kaynak</th><th>Tarih</th></tr></thead><tbody>
+      <tr><td class="cell-name">Elif Karaca</td><td>elif.karaca@gmail.com</td><td>Instagram, TikTok</td><td>125K</td><td>Moda</td><td><span class="status status-pending">Basvuru</span></td><td>12 Kas</td></tr>
+      <tr><td class="cell-name">Selin Dogan</td><td>selin.dgn@outlook.com</td><td>Instagram, TikTok</td><td>340K</td><td>Yasam</td><td><span class="status status-approved">Onaylandi</span></td><td>10 Kas</td></tr>
+      <tr><td class="cell-name">Merve Aksoy</td><td>merve.aksoy@gmail.com</td><td>TikTok</td><td>210K</td><td>Guzellik</td><td><span class="status status-pending">Basvuru</span></td><td>7 Kas</td></tr>
+      <tr><td class="cell-name">Ahmet Celik</td><td>ahmet.celik@mail.com</td><td>YouTube, Instagram</td><td>580K</td><td>Teknoloji</td><td><span class="status status-pending">Basvuru</span></td><td>6 Kas</td></tr>
+      <tr><td class="cell-name">Zeynep Kaya</td><td>zeynep.kaya@hotmail.com</td><td>Instagram</td><td>92K</td><td>Yemek</td><td><span class="status status-pending">Basvuru</span></td><td>5 Kas</td></tr>
+      <tr><td class="cell-name">Can Ozturk</td><td>can.ozturk@gmail.com</td><td>TikTok, YouTube</td><td>1.2M</td><td>Eglence</td><td><span class="status status-pending">Basvuru</span></td><td>4 Kas</td></tr>
+      <tr><td class="cell-name">Mert Ozkan</td><td>mert@mail.com</td><td>Instagram, TikTok</td><td>820K</td><td>Spor</td><td><span class="status status-sent">Davet</span></td><td>3 Ara</td></tr>
+      <tr><td class="cell-name">Ayse Yildiz</td><td>ayse@mail.com</td><td>Instagram</td><td>450K</td><td>Fitness</td><td><span class="status status-sent">Davet</span></td><td>5 Ara</td></tr>
+      <tr><td class="cell-name">Damla Kose</td><td>damla@mail.com</td><td>TikTok</td><td>190K</td><td>Guzellik</td><td><span class="status status-sent">Davet</span></td><td>28 Kas</td></tr>
+      <tr><td class="cell-name">Ece Sahin</td><td>ece@mail.com</td><td>Instagram, TikTok</td><td>310K</td><td>Moda</td><td><span class="status status-sent">Davet</span></td><td>22 Kas</td></tr>
+      <tr><td class="cell-name">Burak Yilmaz</td><td>burak.ylmz@gmail.com</td><td>Instagram</td><td>45K</td><td>Spor</td><td><span class="status status-rejected">Reddedildi</span></td><td>8 Kas</td></tr>
+    </tbody></table></div>
+
+    <!-- ISLETME MAIL LISTESI -->
+    <div class="section-head"><h2>Isletmeler Mail Listesi</h2><div class="tabs"><button class="tab-btn active">Tumu (18)</button><button class="tab-btn">Aktif</button><button class="tab-btn">Pasif</button></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Isletme / Marka</th><th>Yetkili</th><th>E-posta</th><th>Telefon</th><th>Sektor</th><th>Butce</th><th>Kaynak</th><th>Tarih</th></tr></thead><tbody>
+      <tr><td class="cell-name">TechStart A.S.</td><td>Emre Yildirim</td><td>emre@techstart.com.tr</td><td>0532 xxx xx xx</td><td>E-Ticaret</td><td>50-150K TL</td><td><span class="status status-pending">Basvuru</span></td><td>11 Kas</td></tr>
+      <tr><td class="cell-name">GlowUp Kozmetik</td><td>Ayse Demir</td><td>ayse@glowup.co</td><td>0541 xxx xx xx</td><td>Guzellik</td><td>150-500K TL</td><td><span class="status status-pending">Basvuru</span></td><td>9 Kas</td></tr>
+      <tr><td class="cell-name">FreshBite Gida</td><td>Ali Sahin</td><td>ali@freshbite.com.tr</td><td>0555 xxx xx xx</td><td>Gida</td><td>150-500K TL</td><td><span class="status status-approved">Onaylandi</span></td><td>9 Kas</td></tr>
+      <tr><td class="cell-name">FitLife Spor</td><td>Murat Koc</td><td>murat@fitlife.com</td><td>0537 xxx xx xx</td><td>Saglik</td><td>10-50K TL</td><td><span class="status status-pending">Basvuru</span></td><td>7 Kas</td></tr>
+      <tr><td class="cell-name">NovaTech Yazilim</td><td>Kerem Tas</td><td>info@novatech.co</td><td>0212 xxx xx xx</td><td>Teknoloji</td><td>150-500K TL</td><td><span class="status status-sent">Davet</span></td><td>2 Ara</td></tr>
+      <tr><td class="cell-name">GreenBite Gida</td><td>Canan Ozdemir</td><td>hello@greenbite.com</td><td>0544 xxx xx xx</td><td>Gida</td><td>50-150K TL</td><td><span class="status status-rejected">Reddetti</span></td><td>25 Kas</td></tr>
+      <tr><td class="cell-name">QuickTrip Turizm</td><td>Deniz Aydin</td><td>deniz@quicktrip.com.tr</td><td>0538 xxx xx xx</td><td>Turizm</td><td>50-150K TL</td><td><span class="status status-rejected">Reddedildi</span></td><td>3 Kas</td></tr>
+      <tr><td class="cell-name">Lumiere</td><td>Marie Dupont</td><td>marie@lumiere.com</td><td>0216 xxx xx xx</td><td>Parfum</td><td>500K+ TL</td><td><span class="status status-active">Kampanya</span></td><td>15 Eki</td></tr>
+      <tr><td class="cell-name">Doritos (PepsiCo)</td><td>Baris Korkmaz</td><td>baris@pepsico.com.tr</td><td>0212 xxx xx xx</td><td>Gida</td><td>500K+ TL</td><td><span class="status status-active">Kampanya</span></td><td>20 Eki</td></tr>
+      <tr><td class="cell-name">Starbucks</td><td>Elif Arslan</td><td>elif.arslan@starbucks.com.tr</td><td>0212 xxx xx xx</td><td>Kahve</td><td>500K+ TL</td><td><span class="status status-active">Kampanya</span></td><td>1 Kas</td></tr>
+      <tr><td class="cell-name">PetShop Istanbul</td><td>Mehmet Kaya</td><td>info@petshopist.com.tr</td><td>0212 xxx xx xx</td><td>Evcil Hayvan</td><td>50-150K TL</td><td><span class="status status-pending">Basvuru</span></td><td>8 Ara</td></tr>
+      <tr><td class="cell-name">Patiland</td><td>Selin Turk</td><td>selin@patiland.com</td><td>0535 xxx xx xx</td><td>Evcil Hayvan</td><td>10-50K TL</td><td><span class="status status-pending">Basvuru</span></td><td>8 Ara</td></tr>
+      <tr><td class="cell-name">Happy Paws</td><td>Burak Celik</td><td>burak@happypaws.com.tr</td><td>0542 xxx xx xx</td><td>Evcil Hayvan</td><td>50-150K TL</td><td><span class="status status-sent">Davet</span></td><td>8 Ara</td></tr>
+      <tr><td class="cell-name">Petlebi</td><td>Zeynep Ak</td><td>zeynep@petlebi.com</td><td>0533 xxx xx xx</td><td>Evcil Hayvan</td><td>150-500K TL</td><td><span class="status status-pending">Basvuru</span></td><td>8 Ara</td></tr>
+      <tr><td class="cell-name">Kjøledyr Pet Food</td><td>Ozan Dogan</td><td>ozan@kjoledyr.com.tr</td><td>0216 xxx xx xx</td><td>Evcil Hayvan</td><td>50-150K TL</td><td><span class="status status-pending">Basvuru</span></td><td>8 Ara</td></tr>
+      <tr><td class="cell-name">MiniPati Veteriner</td><td>Dr. Aylin Oz</td><td>aylin@minipati.com.tr</td><td>0538 xxx xx xx</td><td>Evcil Hayvan</td><td>10-50K TL</td><td><span class="status status-sent">Davet</span></td><td>8 Ara</td></tr>
+    </tbody></table></div>
+
+    <div class="section-head"><h2>Gonderilen Davetler</h2><div class="tabs"><button class="tab-btn active">Tumu</button><button class="tab-btn">Creator</button><button class="tab-btn">Marka</button></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Davetli</th><th>Tur</th><th>E-posta</th><th>Tarih</th><th>Durum</th><th>Islem</th></tr></thead><tbody>
+      <tr><td><div class="cell-name">Ayse Yildiz</div><div class="cell-sub">@aysefit &middot; 450K</div></td><td><span class="cell-platform">Creator</span></td><td>ayse@mail.com</td><td>5 Ara</td><td><span class="status status-sent">Gonderildi</span></td><td><button class="act-btn">Tekrar Gonder</button></td></tr>
+      <tr><td><div class="cell-name">Mert Ozkan</div><div class="cell-sub">@mertozkan &middot; 820K</div></td><td><span class="cell-platform">Creator</span></td><td>mert@mail.com</td><td>3 Ara</td><td><span class="status status-approved">Kabul Etti</span></td><td><button class="act-btn">Profil</button></td></tr>
+      <tr><td><div class="cell-name">NovaTech Yazilim</div><div class="cell-sub">Teknoloji</div></td><td><span class="cell-platform">Marka</span></td><td>info@novatech.co</td><td>2 Ara</td><td><span class="status status-sent">Gonderildi</span></td><td><button class="act-btn">Tekrar Gonder</button></td></tr>
+      <tr><td><div class="cell-name">Damla Kose</div><div class="cell-sub">@damlakose &middot; 190K</div></td><td><span class="cell-platform">Creator</span></td><td>damla@mail.com</td><td>28 Kas</td><td><span class="status status-approved">Kabul Etti</span></td><td><button class="act-btn">Profil</button></td></tr>
+      <tr><td><div class="cell-name">GreenBite Gida</div><div class="cell-sub">Gida</div></td><td><span class="cell-platform">Marka</span></td><td>hello@greenbite.com</td><td>25 Kas</td><td><span class="status status-rejected">Reddetti</span></td><td><button class="act-btn">Detay</button></td></tr>
+      <tr><td><div class="cell-name">Ece Sahin</div><div class="cell-sub">@ecesahin &middot; 310K</div></td><td><span class="cell-platform">Creator</span></td><td>ece@mail.com</td><td>22 Kas</td><td><span class="status status-approved">Kabul Etti</span></td><td><button class="act-btn">Profil</button></td></tr>
+    </tbody></table></div>
+  </div>
+
+  <div class="content" id="page-markalar" style="display:none">
+    <div class="stats-grid" style="grid-template-columns:repeat(2,1fr)">
+      <div class="stat-tile"><div class="stat-top"><div><div class="stat-label">Toplam Marka</div><div class="stat-value" id="brandCount">9</div></div></div></div>
+      <div class="stat-tile"><div class="stat-top"><div><div class="stat-label">Son Eklenen</div><div class="stat-value" style="font-size:1.2rem" id="lastBrand">Seeke</div></div></div></div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem">
+      <div class="card-header"><span>Yeni Marka Ekle</span></div>
+      <div style="display:flex;gap:0.75rem;align-items:flex-end;flex-wrap:wrap">
+        <div style="flex:1;min-width:200px"><label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:0.35rem">Marka Adi</label><input type="text" id="newBrandName" placeholder="ornek: PUBG" style="width:100%;padding:0.7rem 1rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.9rem;outline:none"></div>
+        <div style="min-width:120px"><label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:0.35rem">Sektor</label><input type="text" id="newBrandSector" placeholder="Oyun" style="width:100%;padding:0.7rem 1rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.9rem;outline:none"></div>
+        <button onclick="addBrand()" style="padding:0.7rem 1.5rem;background:var(--gold);color:#000;border:none;border-radius:0.5rem;font-weight:700;font-size:0.9rem;cursor:pointer;white-space:nowrap">+ Ekle</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem">
+      <div class="card-header"><span>Is Birligi Yaptgimiz Markalar</span><span class="card-badge" id="brandBadge">9 marka</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Marka</th><th>Sektor</th><th>Durum</th><th>Islem</th></tr></thead>
+      <tbody id="brandTableBody">
+        <tr><td><strong>PUBG</strong></td><td>Oyun</td><td><span class="status status-approved">Aktif</span></td><td><div style="display:flex;gap:0.4rem"><button class="act-btn" onclick="editBrand(this)">Duzenle</button><button class="act-btn" onclick="removeBrand(this)" style="color:var(--red)">Sil</button></div></td></tr>
+        <tr><td><strong>Tripo 3D</strong></td><td>Teknoloji</td><td><span class="status status-approved">Aktif</span></td><td><div style="display:flex;gap:0.4rem"><button class="act-btn" onclick="editBrand(this)">Duzenle</button><button class="act-btn" onclick="removeBrand(this)" style="color:var(--red)">Sil</button></div></td></tr>
+        <tr><td><strong>Block Blast</strong></td><td>Oyun</td><td><span class="status status-approved">Aktif</span></td><td><div style="display:flex;gap:0.4rem"><button class="act-btn" onclick="editBrand(this)">Duzenle</button><button class="act-btn" onclick="removeBrand(this)" style="color:var(--red)">Sil</button></div></td></tr>
+        <tr><td><strong>FlashGet</strong></td><td>Teknoloji</td><td><span class="status status-approved">Aktif</span></td><td><div style="display:flex;gap:0.4rem"><button class="act-btn" onclick="editBrand(this)">Duzenle</button><button class="act-btn" onclick="removeBrand(this)" style="color:var(--red)">Sil</button></div></td></tr>
+        <tr><td><strong>Widgetable</strong></td><td>Uygulama</td><td><span class="status status-approved">Aktif</span></td><td><div style="display:flex;gap:0.4rem"><button class="act-btn" onclick="editBrand(this)">Duzenle</button><button class="act-btn" onclick="removeBrand(this)" style="color:var(--red)">Sil</button></div></td></tr>
+        <tr><td><strong>VivaVideo</strong></td><td>Uygulama</td><td><span class="status status-approved">Aktif</span></td><td><div style="display:flex;gap:0.4rem"><button class="act-btn" onclick="editBrand(this)">Duzenle</button><button class="act-btn" onclick="removeBrand(this)" style="color:var(--red)">Sil</button></div></td></tr>
+        <tr><td><strong>Airlearn</strong></td><td>Egitim</td><td><span class="status status-approved">Aktif</span></td><td><div style="display:flex;gap:0.4rem"><button class="act-btn" onclick="editBrand(this)">Duzenle</button><button class="act-btn" onclick="removeBrand(this)" style="color:var(--red)">Sil</button></div></td></tr>
+        <tr><td><strong>Temu</strong></td><td>E-Ticaret</td><td><span class="status status-approved">Aktif</span></td><td><div style="display:flex;gap:0.4rem"><button class="act-btn" onclick="editBrand(this)">Duzenle</button><button class="act-btn" onclick="removeBrand(this)" style="color:var(--red)">Sil</button></div></td></tr>
+        <tr><td><strong>Seeke</strong></td><td>Uygulama</td><td><span class="status status-approved">Aktif</span></td><td><div style="display:flex;gap:0.4rem"><button class="act-btn" onclick="editBrand(this)">Duzenle</button><button class="act-btn" onclick="removeBrand(this)" style="color:var(--red)">Sil</button></div></td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(page) {
+  const pages = ['dashboard','creators','brands','campaigns','invites','markalar'];
+  const titles = { dashboard:'Dashboard', creators:'Creator Basvurulari', brands:'Marka Basvurulari', campaigns:'Kampanyalar', invites:'Davet Gonder', markalar:'Markalar' };
+  pages.forEach(p => { document.getElementById('page-'+p).style.display = p===page?'':'none'; });
+  document.getElementById('pageTitle').textContent = titles[page];
+  document.querySelectorAll('.sidebar-nav .nav-item').forEach((el,i) => {
+    if(i<pages.length) el.classList.toggle('active', pages[i]===page);
+    else el.classList.remove('active');
+  });
+}
+function makeSparkBars(id, values, color) {
+  const el = document.getElementById(id); if(!el) return;
+  const max = Math.max(...values);
+  values.forEach(v => { const bar=document.createElement('div'); bar.className='bar'; bar.style.height=(v/max*100)+'%'; bar.style.background=color; bar.style.opacity=0.5+(v/max)*0.5; el.appendChild(bar); });
+}
+makeSparkBars('spark1',[3,5,4,7,6,9,8,12,10,11,14,13],'var(--accent)');
+makeSparkBars('spark2',[2,3,3,4,5,4,6,5,7,6,8,8],'var(--blue)');
+makeSparkBars('spark3',[8,6,9,5,7,4,10,3,12,6,15,17],'var(--amber)');
+makeSparkBars('spark4',[120,140,135,180,160,210,195,230,220,250,260,284],'var(--green)');
+
+function addBrand() {
+  const name = document.getElementById('newBrandName').value.trim();
+  const sector = document.getElementById('newBrandSector').value.trim() || '-';
+  if(!name) return;
+  const tbody = document.getElementById('brandTableBody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = '<td><strong>'+name+'</strong></td><td>'+sector+'</td><td><span class="status status-approved">Aktif</span></td><td><div style="display:flex;gap:0.4rem"><button class="act-btn" onclick="editBrand(this)">Duzenle</button><button class="act-btn" onclick="removeBrand(this)" style="color:var(--red)">Sil</button></div></td>';
+  tbody.appendChild(tr);
+  document.getElementById('newBrandName').value = '';
+  document.getElementById('newBrandSector').value = '';
+  updateBrandCount();
+  document.getElementById('lastBrand').textContent = name;
+}
+function editBrand(btn) {
+  const tr = btn.closest('tr');
+  const nameTd = tr.cells[0];
+  const sectorTd = tr.cells[1];
+  const oldName = nameTd.textContent;
+  const oldSector = sectorTd.textContent;
+  nameTd.innerHTML = '<input type="text" value="'+oldName+'" style="width:100%;padding:0.4rem 0.6rem;background:var(--bg-input);border:1px solid var(--gold);border-radius:0.4rem;color:var(--text);font-family:var(--font-body);font-size:0.9rem;font-weight:700;outline:none">';
+  sectorTd.innerHTML = '<input type="text" value="'+oldSector+'" style="width:100%;padding:0.4rem 0.6rem;background:var(--bg-input);border:1px solid var(--gold);border-radius:0.4rem;color:var(--text);font-family:var(--font-body);font-size:0.9rem;outline:none">';
+  const actionDiv = tr.cells[3].querySelector('div');
+  actionDiv.innerHTML = '<button class="act-btn" style="background:var(--gold);color:#000;font-weight:700" onclick="saveBrand(this)">Kaydet</button><button class="act-btn" onclick="cancelEdit(this,\''+oldName.replace(/'/g,"\\'")+'\',\''+oldSector.replace(/'/g,"\\'")+'\')">Iptal</button>';
+}
+function saveBrand(btn) {
+  const tr = btn.closest('tr');
+  const newName = tr.cells[0].querySelector('input').value.trim() || 'Isimsiz';
+  const newSector = tr.cells[1].querySelector('input').value.trim() || '-';
+  tr.cells[0].innerHTML = '<strong>'+newName+'</strong>';
+  tr.cells[1].textContent = newSector;
+  tr.cells[3].querySelector('div').innerHTML = '<button class="act-btn" onclick="editBrand(this)">Duzenle</button><button class="act-btn" onclick="removeBrand(this)" style="color:var(--red)">Sil</button>';
+}
+function cancelEdit(btn, oldName, oldSector) {
+  const tr = btn.closest('tr');
+  tr.cells[0].innerHTML = '<strong>'+oldName+'</strong>';
+  tr.cells[1].textContent = oldSector;
+  tr.cells[3].querySelector('div').innerHTML = '<button class="act-btn" onclick="editBrand(this)">Duzenle</button><button class="act-btn" onclick="removeBrand(this)" style="color:var(--red)">Sil</button>';
+}
+function removeBrand(btn) {
+  btn.closest('tr').remove();
+  updateBrandCount();
+}
+function updateBrandCount() {
+  const c = document.getElementById('brandTableBody').rows.length;
+  document.getElementById('brandCount').textContent = c;
+  document.getElementById('brandBadge').textContent = c + ' marka';
+}
+</script>

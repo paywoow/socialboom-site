@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialBoom Ajans</title>
+<meta name="description" content="Markalari dogru creatorlerle, creatorleri dogru markalarla bulusturan yeni nesil sosyal medya reklam ajansi.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@400;500;600;700&display=swap">
+
+<style>
+:root {
+  --bg: #0D0D0D;
+  --bg-card: #161618;
+  --bg-card-alt: #1A1A1E;
+  --text: #F5F0E8;
+  --text-muted: #8A8680;
+  --accent: #FF4D4D;
+  --accent-glow: rgba(255,77,77,0.15);
+  --secondary: #7A8B6F;
+  --secondary-glow: rgba(122,139,111,0.15);
+  --gold: #D4A853;
+  --border: rgba(245,240,232,0.08);
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-card-alt: #F2F0EC;
+    --text: #1A1A1A; --text-muted: #6B6860;
+    --accent: #D93636; --accent-glow: rgba(217,54,54,0.1);
+    --secondary: #5A7348; --secondary-glow: rgba(90,115,72,0.1);
+    --gold: #B8913A; --border: rgba(26,26,26,0.1);
+  }
+}
+:root[data-theme="light"] {
+  --bg: #FAFAF7; --bg-card: #FFFFFF; --bg-card-alt: #F2F0EC;
+  --text: #1A1A1A; --text-muted: #6B6860;
+  --accent: #D93636; --accent-glow: rgba(217,54,54,0.1);
+  --secondary: #5A7348; --secondary-glow: rgba(90,115,72,0.1);
+  --gold: #B8913A; --border: rgba(26,26,26,0.1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 3rem; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.logo { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; letter-spacing: -0.02em; }
+.logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; transition: color 0.3s; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta { background: var(--accent); color: #fff; border: none; padding: 0.6rem 1.5rem; border-radius: 2rem; font-family: var(--font-body); font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 20px var(--accent-glow); }
+
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 8rem 3rem 4rem; }
+.hero-eyebrow { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 1.5rem; }
+.hero h1 { font-family: var(--font-display); font-weight: 900; font-size: clamp(3.5rem, 9vw, 8rem); line-height: 0.95; letter-spacing: -0.03em; max-width: 900px; }
+.hero h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
+.hero-sub { margin-top: 2rem; font-size: 1.15rem; color: var(--text-muted); max-width: 520px; line-height: 1.7; }
+.hero-scroll { margin-top: 4rem; display: flex; align-items: center; gap: 0.75rem; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; }
+.hero-scroll .line { width: 40px; height: 1px; background: var(--text-muted); }
+
+.marquee-wrap { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.25rem 0; overflow: hidden; }
+.marquee-track { display: flex; gap: 3rem; white-space: nowrap; animation: marquee 25s linear infinite; }
+.marquee-track span { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); flex-shrink: 0; }
+.marquee-track .dot { color: var(--accent); }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+section { padding: 6rem 3rem; }
+.section-eyebrow { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gold); margin-bottom: 1rem; }
+.section-title { font-family: var(--font-display); font-weight: 900; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; max-width: 700px; }
+.section-desc { margin-top: 1.25rem; color: var(--text-muted); max-width: 550px; font-size: 1.05rem; line-height: 1.7; }
+
+.services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.service-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 1rem; padding: 2.5rem 2rem; transition: transform 0.3s, border-color 0.3s; position: relative; overflow: hidden; }
+.service-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.service-num { font-family: var(--font-display); font-size: 3rem; font-weight: 900; color: var(--border); position: absolute; top: 1rem; right: 1.5rem; }
+.service-card h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; }
+.service-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.65; }
+
+.process-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2rem; margin-top: 3rem; }
+.step { position: relative; padding-top: 2.5rem; }
+.step::before { content: attr(data-step); font-family: var(--font-display); font-weight: 900; font-size: 2.5rem; color: var(--accent); opacity: 0.25; position: absolute; top: 0; left: 0; }
+.step h4 { font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; }
+.step p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+
+.apply-section { padding: 6rem 3rem; }
+.apply-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+.apply-card { border-radius: 1.25rem; padding: 3rem 2.5rem; border: 1px solid var(--border); position: relative; overflow: hidden; }
+.apply-card.advertiser { background: linear-gradient(135deg, var(--bg-card) 0%, color-mix(in srgb, var(--accent-glow) 60%, var(--bg-card)) 100%); border-color: color-mix(in srgb, var(--accent) 20%, transparent); }
+.apply-card.brand { background: linear-gradient(135deg, var(--bg-card) 0%, color-mix(in srgb, var(--secondary-glow) 60%, var(--bg-card)) 100%); border-color: color-mix(in srgb, var(--secondary) 20%, transparent); }
+.apply-badge { display: inline-block; padding: 0.35rem 1rem; border-radius: 2rem; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 1.5rem; }
+.advertiser .apply-badge { background: var(--accent); color: #fff; }
+.brand .apply-badge { background: var(--secondary); color: #fff; }
+.apply-card h3 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 900; margin-bottom: 0.75rem; line-height: 1.2; }
+.apply-card > p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2rem; line-height: 1.6; }
+.apply-card form { display: flex; flex-direction: column; gap: 1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.apply-card input, .apply-card select, .apply-card textarea { background: color-mix(in srgb, var(--bg) 70%, var(--bg-card)); border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.85rem 1rem; color: var(--text); font-family: var(--font-body); font-size: 0.9rem; outline: none; transition: border-color 0.3s; width: 100%; }
+.apply-card input::placeholder, .apply-card textarea::placeholder { color: var(--text-muted); }
+.apply-card input:focus, .apply-card select:focus, .apply-card textarea:focus { border-color: var(--accent); }
+.brand input:focus, .brand select:focus, .brand textarea:focus { border-color: var(--secondary); }
+.apply-card textarea { resize: vertical; min-height: 80px; }
+.apply-card select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A8680' fill='none' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; }
+.apply-card select option { background: var(--bg-card); color: var(--text); }
+.submit-btn { padding: 1rem 2rem; border: none; border-radius: 2rem; font-family: var(--font-body); font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; margin-top: 0.5rem; color: #fff; }
+.advertiser .submit-btn { background: var(--accent); }
+.advertiser .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px var(--accent-glow); }
+.brand .submit-btn { background: var(--secondary); }
+.brand .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px var(--secondary-glow); }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 4rem; padding-top: 4rem; border-top: 1px solid var(--border); }
+.stat-num { font-family: var(--font-display); font-size: 3rem; font-weight: 900; line-height: 1; }
+.stat-num span { color: var(--accent); }
+.stat-label { color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+.portfolio { padding: 6rem 0 6rem 3rem; overflow: hidden; }
+.portfolio-header { padding-right: 3rem; margin-bottom: 3rem; }
+.portfolio-scroll { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1.5rem; padding-right: 3rem; scrollbar-width: thin; scrollbar-color: var(--accent) var(--border); }
+.portfolio-scroll::-webkit-scrollbar { height: 4px; }
+.portfolio-scroll::-webkit-scrollbar-track { background: var(--border); border-radius: 2px; }
+.portfolio-scroll::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+.portfolio-card { flex: 0 0 300px; scroll-snap-align: start; border-radius: 1rem; overflow: hidden; background: var(--bg-card); border: 1px solid var(--border); transition: transform 0.3s, border-color 0.3s; cursor: pointer; }
+.portfolio-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.portfolio-thumb { width: 100%; aspect-ratio: 9/14; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.portfolio-thumb .play-badge { position: absolute; bottom: 0.75rem; right: 0.75rem; background: rgba(0,0,0,0.6); backdrop-filter: blur(6px); color: #fff; font-size: 0.7rem; font-weight: 600; padding: 0.3rem 0.65rem; border-radius: 1rem; display: flex; align-items: center; gap: 0.3rem; }
+.portfolio-thumb .brand-overlay { position: absolute; bottom: 0.75rem; left: 0.75rem; color: #fff; font-family: var(--font-display); font-weight: 900; font-size: 1.1rem; text-shadow: 0 2px 8px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 0.15rem; }
+.portfolio-thumb .brand-overlay small { font-family: var(--font-body); font-weight: 500; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8; }
+.portfolio-info { padding: 1.25rem; }
+.portfolio-info .pf-top { display: flex; justify-content: space-between; align-items: baseline; }
+.portfolio-info h4 { font-family: var(--font-display); font-weight: 900; font-size: 1.1rem; letter-spacing: -0.01em; }
+.portfolio-info .pf-year { color: var(--text-muted); font-size: 0.85rem; }
+.portfolio-info .pf-cat { color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.2rem; }
+.portfolio-nav { display: flex; gap: 0.75rem; margin-top: 1.5rem; padding-right: 3rem; }
+.portfolio-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-card); color: var(--text); cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; transition: border-color 0.2s, background 0.2s; }
+.portfolio-nav button:hover { border-color: var(--accent); background: var(--accent-glow); }
+
+footer { padding: 4rem 3rem 2rem; border-top: 1px solid var(--border); display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; }
+.footer-brand .logo { font-size: 1.75rem; }
+.footer-brand p { color: var(--text-muted); margin-top: 1rem; font-size: 0.9rem; max-width: 360px; line-height: 1.6; }
+footer h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); margin-bottom: 1rem; }
+footer ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+footer a { color: var(--text); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+footer a:hover { color: var(--accent); }
+.footer-bottom { grid-column: 1 / -1; padding-top: 2rem; margin-top: 1rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); font-size: 0.8rem; }
+
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 7rem 1.5rem 3rem; }
+  section, .apply-section { padding: 4rem 1.5rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: repeat(2, 1fr); }
+  .apply-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  footer { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .portfolio { padding-left: 1.5rem; }
+  .portfolio-header { padding-right: 1.5rem; }
+  .portfolio-nav { padding-right: 1.5rem; }
+  .portfolio-scroll { padding-right: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .service-card, .step, .apply-card { opacity: 0; transform: translateY(20px); animation: fadeUp 0.6s ease forwards; }
+  .service-card:nth-child(2) { animation-delay: 0.1s; }
+  .service-card:nth-child(3) { animation-delay: 0.2s; }
+  .service-card:nth-child(4) { animation-delay: 0.3s; }
+  .step:nth-child(2) { animation-delay: 0.1s; }
+  .step:nth-child(3) { animation-delay: 0.15s; }
+  .step:nth-child(4) { animation-delay: 0.2s; }
+  .step:nth-child(5) { animation-delay: 0.25s; }
+  .apply-card:nth-child(2) { animation-delay: 0.15s; }
+}
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">social<span>boom</span></div>
+  <ul class="nav-links">
+    <li><a href="#hizmetler">Hizmetler</a></li>
+    <li><a href="#nasil">Nasil</a></li>
+    <li><a href="#isler">Isler</a></li>
+    <li><a href="#basvuru">Basvuru</a></li>
+    <li><a href="#iletisim">Iletisim</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('basvuru').scrollIntoView({behavior:'smooth'})">Hemen Basvur</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">Sosyal Medya Reklam Ajansi</div>
+  <h1>Markalara <em>Etki,</em><br>Creat&ouml;rlere <em>Deger</em></h1>
+  <p class="hero-sub">Sosyal medyada reklam vermek isteyen markalari, dogru kitlelere ulasan icerik ureticileriyle bulusturuyoruz. Stratejiden yayina, olcumden raporlamaya kadar her sey tek elde.</p>
+  <div class="hero-scroll"><span class="line"></span> Asagi kaydir</div>
+</section>
+
+<div class="marquee-wrap"><div class="section-eyebrow" style="text-align:center;margin-bottom:0.75rem;">Markalarimiz</div><div class="marquee-track">
+  <span>PUBG</span><span class="dot">&bull;</span><span>Tripo 3D</span><span class="dot">&bull;</span><span>Block Blast</span><span class="dot">&bull;</span><span>FlashGet</span><span class="dot">&bull;</span><span>Widgetable</span><span class="dot">&bull;</span><span>VivaVideo</span><span class="dot">&bull;</span><span>Airlearn</span><span class="dot">&bull;</span><span>Temu</span><span class="dot">&bull;</span><span>Seeke</span><span class="dot">&bull;</span>
+  <span>PUBG</span><span class="dot">&bull;</span><span>Tripo 3D</span><span class="dot">&bull;</span><span>Block Blast</span><span class="dot">&bull;</span><span>FlashGet</span><span class="dot">&bull;</span><span>Widgetable</span><span class="dot">&bull;</span><span>VivaVideo</span><span class="dot">&bull;</span><span>Airlearn</span><span class="dot">&bull;</span><span>Temu</span><span class="dot">&bull;</span><span>Seeke</span><span class="dot">&bull;</span>
+</div></div>
+
+<section id="hizmetler">
+  <div class="section-eyebrow">Hizmetlerimiz</div>
+  <h2 class="section-title">Ne Yapiyoruz?</h2>
+  <p class="section-desc">Markalar ve icerik ureticileri arasinda kopru kurarak, sosyal medyada gercek etki yaratan kampanyalar tasarliyoruz.</p>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-num">01</div><h3>Influencer Marketing</h3><p>Dogru kitleye, dogru mesajla, dogru icerik ureticisi uzerinden ulasiyoruz. Veri odakli secim, yaratici brief ve performans takibi.</p></div>
+    <div class="service-card"><div class="service-num">02</div><h3>Sosyal Medya Yonetimi</h3><p>Icerik takvimi, gorsel uretim, topluluk yonetimi ve performans raporlamasi. Markanizin sosyal medyadaki sesi biz oluyoruz.</p></div>
+    <div class="service-card"><div class="service-num">03</div><h3>Reklam Kampanyalari</h3><p>Meta, TikTok ve YouTube reklamlari icin strateji, hedefleme, A/B test ve optimizasyon. Butcenizi en verimli sekilde kullaniyoruz.</p></div>
+    <div class="service-card"><div class="service-num">04</div><h3>Icerik Uretimi</h3><p>Video, fotograf, motion graphic ve metin. Sosyal medyaya ozel, dikkat ceken, paylasilan icerikler uretiyoruz.</p></div>
+  </div>
+</section>
+
+<section id="nasil" style="background: var(--bg-card-alt);">
+  <div class="section-eyebrow">Surecimiz</div>
+  <h2 class="section-title">Nasil Calisiyoruz?</h2>
+  <div class="process-steps">
+    <div class="step" data-step="01"><h4>Brief &amp; Analiz</h4><p>Marka hedeflerini, butceyi ve hedef kitleyi birlikte netlestiriyoruz.</p></div>
+    <div class="step" data-step="02"><h4>Strateji</h4><p>Mecra secimi, icerik formati ve yayin takvimini belirliyoruz.</p></div>
+    <div class="step" data-step="03"><h4>Eslestirme</h4><p>Kampanya icin en uygun creator veya reklam formatini seciyoruz.</p></div>
+    <div class="step" data-step="04"><h4>Uretim &amp; Yayin</h4><p>Icerik uretimi, onay sureci ve zamaninda yayini yonetiyoruz.</p></div>
+    <div class="step" data-step="05"><h4>Raporlama</h4><p>Kampanya performansini olcuyor, bir sonraki adim icin oneriler sunuyoruz.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="stats">
+    <div><div class="stat-num">250<span>+</span></div><div class="stat-label">Tamamlanan Kampanya</div></div>
+    <div><div class="stat-num">80<span>+</span></div><div class="stat-label">Marka Partneri</div></div>
+    <div><div class="stat-num">500<span>+</span></div><div class="stat-label">Icerik Ureticisi</div></div>
+    <div><div class="stat-num">50<span>M</span></div><div class="stat-label">Toplam Erisim</div></div>
+  </div>
+</section>
+
+<section class="portfolio" id="isler">
+  <div class="portfolio-header">
+    <div class="section-eyebrow">Secilmis Isler</div>
+    <h2 class="section-title">Kampanyalarimiz</h2>
+    <p class="section-desc">Icerik ureticileriyle birlikte markalar icin hayata gecirdigimiz projeler.</p>
+  </div>
+  <div class="portfolio-scroll" id="pfScroll">
+    <div class="portfolio-card"><div class="portfolio-thumb" style="background:linear-gradient(135deg,#C2185B,#E91E63,#F48FB1)"><div class="brand-overlay"><small>socialboom &times;</small>Lumiere</div><div class="play-badge">&#9654; video</div></div><div class="portfolio-info"><div class="pf-top"><h4>LUMIERE</h4><span class="pf-year">2026</span></div><div class="pf-cat">Parfum</div></div></div>
+    <div class="portfolio-card"><div class="portfolio-thumb" style="background:linear-gradient(135deg,#B71C1C,#D32F2F,#FF5722)"><div class="brand-overlay"><small>socialboom &times;</small>Doritos</div><div class="play-badge">&#9654; video</div></div><div class="portfolio-info"><div class="pf-top"><h4>DORITOS</h4><span class="pf-year">2026</span></div><div class="pf-cat">Atistirmalik</div></div></div>
+    <div class="portfolio-card"><div class="portfolio-thumb" style="background:linear-gradient(135deg,#FF6F00,#FFA000,#FFD54F)"><div class="brand-overlay"><small>socialboom &times;</small>Fanta</div><div class="play-badge">&#9654; video</div></div><div class="portfolio-info"><div class="pf-top"><h4>FANTA</h4><span class="pf-year">2025</span></div><div class="pf-cat">Icecek</div></div></div>
+    <div class="portfolio-card"><div class="portfolio-thumb" style="background:linear-gradient(135deg,#1B5E20,#388E3C,#81C784)"><div class="brand-overlay"><small>socialboom &times;</small>Starbucks</div><div class="play-badge">&#9654; video</div></div><div class="portfolio-info"><div class="pf-top"><h4>STARBUCKS</h4><span class="pf-year">2026</span></div><div class="pf-cat">Kahve</div></div></div>
+    <div class="portfolio-card"><div class="portfolio-thumb" style="background:linear-gradient(135deg,#4A148C,#7B1FA2,#CE93D8)"><div class="brand-overlay"><small>socialboom &times;</small>Atelier Rebul</div><div class="play-badge">&#9654; video</div></div><div class="portfolio-info"><div class="pf-top"><h4>ATELIER REBUL</h4><span class="pf-year">2026</span></div><div class="pf-cat">Parfum</div></div></div>
+    <div class="portfolio-card"><div class="portfolio-thumb" style="background:linear-gradient(135deg,#E65100,#F4511E,#FF8A65)"><div class="brand-overlay"><small>socialboom &times;</small>Yemeksepeti</div><div class="play-badge">&#9654; video</div></div><div class="portfolio-info"><div class="pf-top"><h4>YEMEKSEPETI</h4><span class="pf-year">2026</span></div><div class="pf-cat">Yemek Siparisi</div></div></div>
+    <div class="portfolio-card"><div class="portfolio-thumb" style="background:linear-gradient(135deg,#0D47A1,#1976D2,#64B5F6)"><div class="brand-overlay"><small>socialboom &times;</small>Yandex Go</div><div class="play-badge">&#9654; video</div></div><div class="portfolio-info"><div class="pf-top"><h4>YANDEX GO</h4><span class="pf-year">2026</span></div><div class="pf-cat">Ulasim</div></div></div>
+    <div class="portfolio-card"><div class="portfolio-thumb" style="background:linear-gradient(135deg,#BF360C,#E64A19,#FFAB91)"><div class="brand-overlay"><small>socialboom &times;</small>Burger King</div><div class="play-badge">&#9654; video</div></div><div class="portfolio-info"><div class="pf-top"><h4>BURGER KING</h4><span class="pf-year">2026</span></div><div class="pf-cat">Fast Food</div></div></div>
+  </div>
+  <div class="portfolio-nav">
+    <button onclick="document.getElementById('pfScroll').scrollBy({left:-320,behavior:'smooth'})">&larr;</button>
+    <button onclick="document.getElementById('pfScroll').scrollBy({left:320,behavior:'smooth'})">&rarr;</button>
+  </div>
+</section>
+
+<section class="apply-section" id="basvuru">
+  <div class="section-eyebrow">Basvuru</div>
+  <h2 class="section-title">Birlikte Calisalim</h2>
+  <p class="section-desc">Reklam yapmak ya da reklam vermek istiyorsaniz, dogru yerdesiniz.</p>
+  <div class="apply-grid">
+    <div class="apply-card advertiser">
+      <div class="apply-badge">Reklam Yapan</div>
+      <h3>Creator / Influencer Basvurusu</h3>
+      <p>Sosyal medyada icerik uretiyorsaniz ve markalarla is birligi yapmak istiyorsaniz, bize katilin.</p>
+      <form onsubmit="event.preventDefault();this.querySelector('.submit-btn').textContent='Basvurunuz Alindi!';this.querySelector('.submit-btn').style.opacity='0.7'">
+        <div class="form-row"><input type="text" placeholder="Ad Soyad" required><input type="email" placeholder="E-posta" required></div>
+        <div class="form-row"><input type="text" placeholder="Instagram Kullanici Adi"><input type="text" placeholder="TikTok Kullanici Adi"></div>
+        <div class="form-row"><input type="number" placeholder="Takipci Sayisi (toplam)"><select required><option value="" disabled selected>Icerik Kategorisi</option><option>Yasam / Lifestyle</option><option>Moda &amp; Guzellik</option><option>Yemek</option><option>Teknoloji</option><option>Spor &amp; Fitness</option><option>Eglence &amp; Komedi</option><option>Egitim</option><option>Seyahat</option><option>Diger</option></select></div>
+        <textarea placeholder="Kendinizden kisaca bahsedin..."></textarea>
+        <button type="submit" class="submit-btn">Basvur</button>
+      </form>
+    </div>
+    <div class="apply-card brand">
+      <div class="apply-badge">Reklam Vermek Isteyen</div>
+      <h3>Marka / Isletme Basvurusu</h3>
+      <p>Sosyal medyada marka bilinirliginizi artirmak ve dogru kitlelere ulasmak istiyorsaniz, bizimle iletisime gecin.</p>
+      <form onsubmit="event.preventDefault();this.querySelector('.submit-btn').textContent='Basvurunuz Alindi!';this.querySelector('.submit-btn').style.opacity='0.7'">
+        <div class="form-row"><input type="text" placeholder="Firma / Marka Adi" required><input type="text" placeholder="Yetkili Ad Soyad" required></div>
+        <div class="form-row"><input type="email" placeholder="E-posta" required><input type="tel" placeholder="Telefon"></div>
+        <div class="form-row"><select required><option value="" disabled selected>Sektor</option><option>E-Ticaret</option><option>Gida &amp; Icecek</option><option>Moda &amp; Guzellik</option><option>Teknoloji</option><option>Saglik</option><option>Egitim</option><option>Finans</option><option>Turizm</option><option>Diger</option></select><select required><option value="" disabled selected>Aylik Butce Araligi</option><option>10.000 TL - 50.000 TL</option><option>50.000 TL - 150.000 TL</option><option>150.000 TL - 500.000 TL</option><option>500.000 TL +</option></select></div>
+        <textarea placeholder="Projeniz hakkinda kisaca bilgi verin..."></textarea>
+        <button type="submit" class="submit-btn">Basvur</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer id="iletisim">
+  <div class="footer-brand">
+    <div class="logo">social<span>boom</span></div>
+    <p>Markalari dogru creat&ouml;rlerle, creat&ouml;rleri dogru markalarla bulusturan yeni nesil sosyal medya reklam ajansi.</p>
+  </div>
+  <div>
+    <h4>Hizli Erisim</h4>
+    <ul><li><a href="#hizmetler">Hizmetler</a></li><li><a href="#nasil">Nasil Calisiyoruz</a></li><li><a href="#basvuru">Basvuru</a></li></ul>
+  </div>
+  <div>
+    <h4>Iletisim</h4>
+    <ul><li><a href="mailto:info@socialboom.co">info@socialboom.co</a></li><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li></ul>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 SocialBoom. Tum haklari saklidir.</span>
+    <span>Istanbul, Turkiye</span>
+  </div>
+</footer>
+
+</body>
+</html>
