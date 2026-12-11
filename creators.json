@@ -1,0 +1,31 @@
+[
+  {
+    "slug": "ibrahimdursun",
+    "name": "İbrahim Dursun",
+    "handle": "@ibrahiimdursun",
+    "categories": [
+      "Eğlence / Komedi",
+      "Çocuk / Eğitim",
+      "Yaşam Tarzı"
+    ],
+    "email": "ibrahimdursun206@gmail.com",
+    "photo": "",
+    "platforms": {
+      "instagram": {
+        "user": "ibrahiimdursun",
+        "followers": 464000
+      },
+      "youtube": {
+        "user": "ibrahimdursunn",
+        "followers": 722000,
+        "videos": 380
+      },
+      "tiktok": {
+        "user": "ibrahimduursunn",
+        "followers": 2000000,
+        "likes": 74900000
+      }
+    },
+    "works": []
+  }
+]

@@ -86,7 +86,12 @@ body {
 .sidebar-footer .user-name { font-size: 0.85rem; font-weight: 600; }
 .sidebar-footer .user-role { font-size: 0.7rem; color: var(--text-muted); }
 
-.main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; }
+.main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; transition: margin-left 0.25s; }
+.sidebar { transition: transform 0.25s; }
+.menu-btn { width: 38px; height: 38px; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--bg-card); color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; margin-right: 0.75rem; flex-shrink: 0; }
+.menu-btn:hover { border-color: var(--accent); color: var(--accent); }
+body.sb-collapsed .sidebar { transform: translateX(-100%); }
+body.sb-collapsed .main { margin-left: 0; }
 
 .topbar { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; border-bottom: 1px solid var(--border); background: var(--bg-sidebar); position: sticky; top: 0; z-index: 40; }
 .topbar h1 { font-size: 1.15rem; font-weight: 700; }
@@ -221,7 +226,8 @@ tbody tr:hover { background: var(--bg-card-alt); }
   .two-col, .invite-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 768px) {
-  .sidebar { display: none; }
+  .sidebar { transform: translateX(-100%); }
+  body.sb-open .sidebar { transform: none; box-shadow: 0 0 40px rgba(0,0,0,0.6); }
   .main { margin-left: 0; }
   .stat-tiles, .invite-stats { grid-template-columns: 1fr; }
   .invite-grid { grid-template-columns: 1fr; }
@@ -229,6 +235,12 @@ tbody tr:hover { background: var(--bg-card-alt); }
   .table-wrap { overflow-x: auto; }
   table { min-width: 700px; }
 }
+#page-charts > .card:first-child { position:relative; }
+#chStats { display:flex; gap:0.6rem; }
+#chStats > div { padding:0.45rem 0.9rem !important; min-width:0 !important; }
+#chStats > div > div:first-child { font-size:1.35rem !important; }
+@media (min-width: 1200px) { #chStats { position:absolute; top:1.1rem; right:1.25rem; } #page-charts > .card:first-child > div:first-child { padding-right:430px; } }
+@media (max-width: 1199px) { #chStats { width:100%; } #chStats > div { flex:1; } }
 </style>
 
 <div class="sidebar">
@@ -241,9 +253,11 @@ tbody tr:hover { background: var(--bg-card-alt); }
     <a class="nav-item" onclick="showPage('campaigns')"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span> Kampanyalar</a>
     <a class="nav-item" onclick="showPage('invites')"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span> Davet Gonder</a>
     <a class="nav-item" onclick="showPage('markalar')"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span> Markalar</a>
+    <a class="nav-item" onclick="showPage('charts')"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span> Top Charts</a>
 
     <div class="nav-group-label">Yonetim</div>
-    <a class="nav-item"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Creator Havuzu</a>
+    <a class="nav-item" onclick="showPage('havuz')"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Creator Havuzu</a>
+    <a class="nav-item" onclick="showPage('toplumail')"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></span> Toplu Mail</a>
     <a class="nav-item"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Raporlar</a>
     <a class="nav-item"><span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> Ayarlar</a>
   </nav>
@@ -258,7 +272,7 @@ tbody tr:hover { background: var(--bg-card-alt); }
 
 <div class="main">
   <div class="topbar">
-    <h1 id="pageTitle">Dashboard</h1>
+    <div style="display:flex;align-items:center"><button class="menu-btn" onclick="toggleSidebar()" aria-label="Menuyu ac/kapat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><h1 id="pageTitle">Dashboard</h1></div>
     <div class="topbar-actions">
       <input type="text" class="search-box" placeholder="Ara...">
       <button class="notif-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="dot"></span></button>
@@ -504,17 +518,105 @@ tbody tr:hover { background: var(--bg-card-alt); }
       </tbody></table></div>
     </div>
   </div>
+  <div class="content" id="page-toplumail" style="display:none">
+    <div class="card">
+      <div class="card-header"><span>Mail Sablonu</span><span class="card-badge" style="margin-left:0.75rem">Gonderen ve iletisim bilgisi zorunlu</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 1rem">
+        <div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin:0.6rem 0 0.3rem">Gonderen adi / unvani *</label><input id="tmFrom" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%" placeholder="SocialBoom Ajans"></div>
+        <div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin:0.6rem 0 0.3rem">Yanit e-postasi *</label><input id="tmReply" type="email" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%" placeholder="info@socialboom.co"></div>
+        <div style="grid-column:1/-1"><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin:0.6rem 0 0.3rem">Konu</label><input id="tmSubj" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%"></div>
+        <div style="grid-column:1/-1"><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin:0.6rem 0 0.3rem">Mesaj <span style="opacity:0.7">({uygulama}, {firma}, {kategori} otomatik doldurulur)</span></label><textarea id="tmBody" rows="8" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%;resize:vertical"></textarea></div>
+        <div style="grid-column:1/-1"><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin:0.6rem 0 0.3rem">Abonelikten cikma / ret satiri (ticari ileti kurali)</label><input id="tmOpt" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%"></div>
+      </div>
+      <div style="display:flex;gap:0.6rem;margin-top:0.9rem;align-items:center"><button onclick="tmSaveTpl()" style="padding:0.6rem 1.2rem;background:var(--gold);color:#000;border:none;border-radius:0.5rem;font-weight:700;cursor:pointer">Sablonu kaydet</button><span id="tmTplMsg" style="font-size:0.8rem;color:var(--text-muted)"></span></div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem">
+      <div class="card-header"><span>Resend ile otomatik gonderim</span><span class="card-badge" id="rsState" style="margin-left:0.75rem">-</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 1rem">
+        <div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin:0.6rem 0 0.3rem">Test maili alicisi (senin mailin)</label><input id="rsTest" type="email" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%" placeholder="ornek@gmail.com"></div>
+        <div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin:0.6rem 0 0.3rem">Gonderim anahtari (sunucudaki SEND_TOKEN)</label><input id="rsToken" type="password" autocomplete="off" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%"></div>
+      </div>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.9rem;align-items:center">
+        <button class="act-btn" onclick="rsTestSend()">Bana test maili gonder</button>
+        <button onclick="rsBulk()" style="padding:0.55rem 1.1rem;background:var(--accent);color:#fff;border:none;border-radius:0.5rem;font-weight:700;cursor:pointer">Secililere Resend ile gonder</button>
+        <button class="act-btn" id="rsStop" style="display:none" onclick="rsStopFlag=true">Durdur</button>
+        <span id="rsMsg" style="font-size:0.8rem;color:var(--text-muted)"></span>
+      </div>
+      <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.7rem">Gonderen: sunucudaki MAIL_FROM (or. SocialBoom &lt;davet@socialboom.co&gt;). Yanitlar sablondaki "Yanit e-postasi"na gelir. Sunucuda api/config.php yoksa bu bolum calismaz.</p>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem">
+      <div class="card-header"><span>Alicilar</span><span class="card-badge" id="tmCount" style="margin-left:0.75rem">-</span></div>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap">
+        <input id="tmQ" placeholder="Uygulama / firma / mail ara..." oninput="tmRender()" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%;flex:1;min-width:200px;width:auto">
+        <select id="tmF" onchange="tmRender()" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%;width:auto"><option value="inf">Influencer maili olan</option><option value="mail">Maili olan</option></select>
+        <select id="tmC" onchange="tmRender()" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%;width:auto"><option value="">Tum kategoriler</option></select>
+        <select id="tmS" onchange="tmRender()" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%;width:auto"><option value="">Tum durumlar</option><option value="new">Gonderilmedi</option><option value="sent">Gonderildi</option></select>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.9rem;align-items:center">
+        <button class="act-btn" onclick="tmSelAll(true)">Listelenenleri sec</button><button class="act-btn" onclick="tmSelAll(false)">Secimi temizle</button>
+        <span id="tmSelInfo" style="font-size:0.8rem;color:var(--text-muted);margin-left:0.4rem"></span>
+        <span style="margin-left:auto;display:flex;gap:0.5rem;flex-wrap:wrap">
+          <button class="act-btn" onclick="tmPreview()">Onizle</button>
+          <button class="act-btn" onclick="tmCsv()">CSV indir</button>
+          <button onclick="tmSend()" style="padding:0.55rem 1.1rem;background:var(--accent);color:#fff;border:none;border-radius:0.5rem;font-weight:700;cursor:pointer">Secililere mail gonder</button>
+        </span>
+      </div>
+      <div id="tmPrev" style="display:none;margin-top:1rem;padding:1rem;border:1px dashed var(--border);border-radius:0.6rem;font-size:0.85rem;white-space:pre-wrap"></div>
+      <div id="tmQueue" style="display:none;margin-top:1rem;padding:1rem;border:1px solid var(--gold);border-radius:0.6rem"></div>
+      <div class="table-wrap" style="margin-top:1rem"><table><thead><tr><th style="width:32px"></th><th>Uygulama</th><th>Firma</th><th>Kategori</th><th>Alici mail</th><th>Durum</th></tr></thead><tbody id="tmBody2"></tbody></table></div>
+      <div id="tmMore" style="text-align:center;margin-top:0.8rem"></div>
+    </div>
+  </div>
+  <div class="content" id="page-havuz" style="display:none">
+    <div class="card">
+      <div class="card-header"><span id="cFormTitle">Yeni Fenomen Karti</span><span class="card-badge">Meta verileri simdilik elle girilir</span></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0.75rem"><div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin-bottom:0.3rem">Ad Soyad *</label><input id="cName" type="text" step="any" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%"></div><div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin-bottom:0.3rem">Kullanici adi</label><input id="cUser" type="text" step="any" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%"></div><div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin-bottom:0.3rem">Kategoriler (en fazla 3, | ile ayir)</label><input id="cCats" type="text" placeholder="Eglence / Komedi|Yasam Tarzi" step="any" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%"></div><div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin-bottom:0.3rem">Instagram takipci</label><input id="cIg" type="number" step="any" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%"></div><div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin-bottom:0.3rem">IG etkilesim orani (%)</label><input id="cEr" type="number" step="any" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%"></div><div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin-bottom:0.3rem">IG ort. begeni</label><input id="cLike" type="number" step="any" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%"></div><div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin-bottom:0.3rem">IG ort. yorum</label><input id="cCom" type="number" step="any" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%"></div><div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin-bottom:0.3rem">IG ort. erisim</label><input id="cReach" type="number" step="any" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%"></div><div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin-bottom:0.3rem">TikTok takipci</label><input id="cTt" type="number" step="any" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%"></div><div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin-bottom:0.3rem">YouTube abone</label><input id="cYt" type="number" step="any" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%"></div><div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin-bottom:0.3rem">Iletisim maili</label><input id="cMail" type="email" step="any" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%"></div><div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin-bottom:0.3rem">Instagram kullanici adi</label><input id="cIgU" type="text" step="any" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%"></div><div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin-bottom:0.3rem">TikTok kullanici adi</label><input id="cTtU" type="text" step="any" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%"></div><div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin-bottom:0.3rem">TikTok toplam begeni</label><input id="cTtLikes" type="number" step="any" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%"></div><div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin-bottom:0.3rem">YouTube kanal adi</label><input id="cYtU" type="text" step="any" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%"></div><div><label style="font-size:0.72rem;color:var(--text-muted);display:block;margin-bottom:0.3rem">YouTube video sayisi</label><input id="cYtVid" type="number" step="any" style="padding:0.6rem 0.8rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none;width:100%"></div></div>
+      <div style="margin-top:0.9rem;display:flex;gap:0.6rem"><button onclick="saveCreator()" style="padding:0.65rem 1.4rem;background:var(--gold);color:#000;border:none;border-radius:0.5rem;font-weight:700;cursor:pointer">Kaydet</button><button onclick="resetCreatorForm()" class="act-btn">Temizle</button><button onclick="exportCreators()" class="act-btn" style="margin-left:auto" title="Sunucuya yuklenecek herkese acik profil dosyasi">Profil sayfalarini guncelle (creators.json indir)</button></div>
+    </div>
+    <div id="creatorCards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.25rem;margin-top:1.5rem"></div>
+  </div>
+  <div class="content" id="page-charts" style="display:none">
+    <div class="card">
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:flex-end">
+        <div><label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:0.35rem">Liste</label><select id="chList" onchange="loadCharts()" style="padding:0.6rem 0.9rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem"><option value="all">Tumu (3 liste yan yana)</option><option value="0">Ucretsiz</option><option value="1">Ucretli</option><option value="2">En Cok Hasilat</option></select></div>
+        <div><label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:0.35rem">Ulke</label><select id="chCountry" onchange="loadCharts()" style="padding:0.6rem 0.9rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem"><option value="tr">Turkiye</option><option value="us">ABD</option><option value="gb">Ingiltere</option><option value="de">Almanya</option><option value="ae">BAE</option><option value="sa">Suudi Arabistan</option><option value="jp">Japonya</option><option value="kr">Guney Kore</option></select></div>
+        <div><label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:0.35rem">Kategori</label><select id="chGenre" onchange="loadCharts()" style="display:none"><optgroup label="Oyunlar"><option value="6014">Tum Oyunlar</option><option value="7001">Aksiyon</option><option value="7002">Macera</option><option value="7003">Arcade</option><option value="7004">Masa Oyunlari</option><option value="7005">Kart</option><option value="7006">Kumarhane</option><option value="7009">Aile</option><option value="7011">Muzik Oyunlari</option><option value="7012">Bulmaca</option><option value="7013">Yaris</option><option value="7014">Rol Yapma</option><option value="7015">Simulasyon</option><option value="7016">Spor Oyunlari</option><option value="7017">Strateji</option><option value="7018">Bilgi Yarismasi</option><option value="7019">Kelime</option></optgroup><optgroup label="Uygulamalar"><option value="ALL">Tum Kategoriler (birlesik)</option><option value="">Tum Uygulamalar</option><option value="6016">Eglence</option><option value="6005">Sosyal Ag</option><option value="6008">Foto ve Video</option><option value="6024">Alisveris</option><option value="6017">Egitim</option><option value="6012">Yasam Tarzi</option><option value="6011">Muzik</option><option value="6015">Finans</option><option value="6013">Saglik ve Fitness</option><option value="6007">Verimlilik</option><option value="6002">Araclar</option><option value="6023">Yemek ve Icecek</option><option value="6003">Seyahat</option><option value="6000">Is</option><option value="6018">Kitaplar</option><option value="6020">Tip</option><option value="6010">Navigasyon</option><option value="6009">Haberler</option><option value="6006">Basvuru</option><option value="6004">Spor</option><option value="6001">Hava Durumu</option><option value="6027">Grafik ve Tasarim</option><option value="6026">Gelistirici Araclari</option></optgroup></select><div id="gPick" style="position:relative"><button type="button" id="gBtn" onclick="gToggle()" style="padding:0.6rem 0.9rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;min-width:210px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:0.5rem"><span id="gLabel">Tum Oyunlar</span><span style="opacity:0.6">&#9662;</span></button>
+<div id="gPanel" style="display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:50;width:300px;background:var(--bg-card);border:1px solid var(--border);border-radius:0.6rem;box-shadow:0 12px 32px rgba(0,0,0,0.45);overflow:hidden">
+<div style="padding:0.6rem;border-bottom:1px solid var(--border)"><input id="gSearch" oninput="gRender()" placeholder="Kategori ara..." style="width:100%;padding:0.55rem 0.8rem;background:var(--bg-input);border:1px solid var(--accent,#5a9);border-radius:0.45rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem;outline:none"></div>
+<div id="gList" style="max-height:360px;overflow-y:auto"></div></div></div></div>
+        <div><label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:0.35rem">Filtre</label><select id="chFilter" onchange="loadCharts()" style="padding:0.6rem 0.9rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.5rem;color:var(--text);font-family:var(--font-body);font-size:0.85rem"><option value="all" selected>Tumu</option><option value="mail">Maili olan</option><option value="inf">Influencer maili olan</option></select></div>
+        <button onclick="loadCharts()" style="padding:0.65rem 1.4rem;background:var(--gold);color:#000;border:none;border-radius:0.5rem;font-weight:700;cursor:pointer">Getir</button>
+        <div id="chStats">
+          <div style="padding:0.5rem 1rem;border:1px solid var(--gold);border-radius:0.6rem;text-align:center;min-width:120px"><div style="font-size:1.5rem;font-weight:800;color:var(--gold)" id="stInfFirm">-</div><div style="font-size:0.7rem;color:var(--text-muted)">Influencer maili olan firma</div></div>
+          <div style="padding:0.5rem 1rem;border:1px solid var(--border);border-radius:0.6rem;text-align:center;min-width:120px"><div style="font-size:1.5rem;font-weight:800" id="stInfApp">-</div><div style="font-size:0.7rem;color:var(--text-muted)">Influencer maili olan uygulama</div></div>
+          <div style="padding:0.5rem 1rem;border:1px solid var(--border);border-radius:0.6rem;text-align:center;min-width:120px"><div style="font-size:1.5rem;font-weight:800" id="stMailFirm">-</div><div style="font-size:0.7rem;color:var(--text-muted)">Maili olan firma</div></div>
+        </div>
+      </div>
+      <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.75rem">Kaynak: Apple App Store (iPhone, canli). Aylik indirme / hasilat: Liste'den tekli gorunum secip elle girin (ornek: 100K-500K, $1M-$10M).</p>
+    </div>
+    <div class="card" style="margin-top:1.5rem">
+      <div class="card-header"><span id="chTitle">Ilk 100</span><span class="card-badge" id="chCount" style="margin-left:0.75rem">-</span></div>
+      <div class="table-wrap"><table><thead id="chHead"></thead>
+      <tbody id="chBody"><tr><td colspan="4">Yukleniyor...</td></tr></tbody></table></div>
+    </div>
+  </div>
 </div>
 
+<script src="app_contacts.js" charset="utf-8"></script>
+<script src="charts_tr.js" charset="utf-8"></script>
+<script src="app_metrics.js" charset="utf-8"></script>
 <script>
 function showPage(page) {
-  const pages = ['dashboard','creators','brands','campaigns','invites','markalar'];
-  const titles = { dashboard:'Dashboard', creators:'Creator Basvurulari', brands:'Marka Basvurulari', campaigns:'Kampanyalar', invites:'Davet Gonder', markalar:'Markalar' };
+  const pages = ['dashboard','creators','brands','campaigns','invites','markalar','charts','havuz','toplumail'];
+  const titles = { dashboard:'Dashboard', creators:'Creator Basvurulari', brands:'Marka Basvurulari', campaigns:'Kampanyalar', invites:'Davet Gonder', markalar:'Markalar', charts:'Top Charts', havuz:'Creator Havuzu', toplumail:'Toplu Mail' };
   pages.forEach(p => { document.getElementById('page-'+p).style.display = p===page?'':'none'; });
   document.getElementById('pageTitle').textContent = titles[page];
+  if(page==='toplumail') tmInit();
+  if(page==='charts' && !chartsLoaded){ chartsLoaded=true; loadCharts(); }
   document.querySelectorAll('.sidebar-nav .nav-item').forEach((el,i) => {
-    if(i<pages.length) el.classList.toggle('active', pages[i]===page);
-    else el.classList.remove('active');
+    const m=(el.getAttribute('onclick')||'').match(/showPage\('(\w+)'\)/); el.classList.toggle('active', !!m && m[1]===page);
   });
 }
 function makeSparkBars(id, values, color) {
@@ -527,6 +629,131 @@ makeSparkBars('spark2',[2,3,3,4,5,4,6,5,7,6,8,8],'var(--blue)');
 makeSparkBars('spark3',[8,6,9,5,7,4,10,3,12,6,15,17],'var(--amber)');
 makeSparkBars('spark4',[120,140,135,180,160,210,195,230,220,250,260,284],'var(--green)');
 
+
+
+let gGamesOpen=false;
+function gOpts(){ const sel=document.getElementById('chGenre'); const games=[],apps=[];
+  [...sel.querySelectorAll('optgroup')].forEach(gr=>[...gr.querySelectorAll('option')].forEach(o=>(gr.label==='Oyunlar'?games:apps).push({v:o.value,t:o.textContent})));
+  return {games,apps}; }
+function gToggle(){ const p=document.getElementById('gPanel'); const open=p.style.display==='none'; p.style.display=open?'':'none'; if(open){ document.getElementById('gSearch').value=''; gRender(); document.getElementById('gSearch').focus(); } }
+function gItem(o,indent,extra){ const cur=document.getElementById('chGenre').value===o.v;
+  return '<div onclick="gPickVal(\''+o.v+'\')" style="display:flex;align-items:center;justify-content:space-between;padding:0.6rem 1rem 0.6rem '+(indent?'2.4rem':'1rem')+';cursor:pointer;font-size:0.88rem;'+(cur?'background:var(--accent-glow);color:var(--accent);':'')+'" onmouseover="if(!this.dataset.c)this.style.background=\'var(--bg-card-alt)\'" onmouseout="if(!this.dataset.c)this.style.background=\'\'" '+(cur?'data-c="1"':'')+'>'+(extra||'')+'<span style="flex:1">'+esc(o.t)+'</span>'+(cur?'<span style="font-size:0.7rem;border:1px solid currentColor;border-radius:1rem;padding:0.1rem 0.5rem">Secili</span>':'')+'</div>'; }
+function gRender(){ const q=document.getElementById('gSearch').value.trim().toLocaleLowerCase('tr'); const {games,apps}=gOpts();
+  const comb=apps.find(o=>o.v==='ALL'), all=apps.find(o=>o.v===''), rest=apps.filter(o=>o.v!==''&&o.v!=='ALL').sort((a,b)=>a.t.localeCompare(b.t,'tr'));
+  const gMain=games.find(o=>o.v==='6014'), gSub=games.filter(o=>o.v!=='6014').sort((a,b)=>a.t.localeCompare(b.t,'tr'));
+  const match=o=>!q||o.t.toLocaleLowerCase('tr').includes(q);
+  let h='';
+  if(match(comb)) h+=gItem(comb,false);
+  if(match(all)) h+=gItem(all,false);
+  const top=[...rest,{v:'6014',t:'Oyunlar',games:true}].sort((a,b)=>a.t.localeCompare(b.t,'tr'));
+  top.forEach(o=>{
+    if(o.games){ const subs=gSub.filter(match), show=match(o)||subs.length; if(!show) return;
+      const open=gGamesOpen||!!q;
+      h+=gItem({v:'6014',t:'Oyunlar (Tumu)'},false,'<span onclick="event.stopPropagation();gGamesOpen=!gGamesOpen;gRender()" style="width:1.2rem;display:inline-block;margin-left:-0.3rem;transform:rotate('+(open?90:0)+'deg);transition:transform .15s">&#8250;</span>');
+      if(open) (q?subs:gSub).forEach(x=>h+=gItem(x,true));
+    } else if(match(o)) h+=gItem(o,false);
+  });
+  document.getElementById('gList').innerHTML=h||'<div style="padding:1rem;color:var(--text-muted);font-size:0.85rem">Sonuc yok</div>'; }
+function gPickVal(v){ const sel=document.getElementById('chGenre'); sel.value=v; document.getElementById('gLabel').textContent=sel.selectedOptions[0].textContent; document.getElementById('gPanel').style.display='none'; loadCharts(); }
+document.addEventListener('click',e=>{ const p=document.getElementById('gPick'); if(p&&!p.contains(e.target)) document.getElementById('gPanel').style.display='none'; });
+let chartsLoaded=false, contacts=null;
+async function loadContacts(){ contacts=window.APP_CONTACTS||{}; return contacts; }
+function mailList(arr){ return arr.map(m=>'<a href="mailto:'+esc(m)+'" style="color:var(--text);text-decoration:none">'+esc(m)+'</a>').join('<br>'); }
+const FAKE_MAIL=/^(name|email|you|your|user|test|example|john|jane|someone)@(company|example|domain|email|yourdomain|yourcompany)\./i;
+function siteDom(c){ try{ return new URL(c.site).hostname.replace(/^www\./,'').split('.').slice(-2).join('.'); }catch(e){ return ''; } }
+function sortMails(arr,c){ const d=siteDom(c); return arr.filter(m=>!FAKE_MAIL.test(m)).sort((x,y)=>((y.endsWith(d)?1:0)-(x.endsWith(d)?1:0))||x.localeCompare(y)); }
+function mailBlock(arr,c){
+  const m=sortMails(arr,c); if(m.length<=3) return mailList(m);
+  return mailList(m.slice(0,3))+'<details style="margin-top:0.2rem"><summary style="cursor:pointer;color:var(--text-muted);font-size:0.75rem;list-style:none">&#9662; +'+(m.length-3)+' mail daha</summary>'+mailList(m.slice(3))+'</details>';
+}
+function contactCell(c){
+  if(!c) return '<span style="color:var(--text-muted)">-</span>';
+  let h='';
+  const g=sortMails(c.general,c), inf=sortMails(c.influencer,c);
+  if(g.length) h+='<div style="font-size:0.8rem">'+mailBlock(g,c)+'</div>';
+  if(inf.length) h+='<div style="font-size:0.7rem;color:var(--gold);margin-top:0.4rem;font-weight:700">INFLUENCER / IS BIRLIGI</div><div style="font-size:0.8rem">'+mailBlock(inf,c)+'</div>';
+  return h||'<span style="color:var(--text-muted)">Bulunamadi</span>';
+}
+
+function siteCell(c){ if(!c||!c.site) return '<span style="color:var(--text-muted)">-</span>'; let d=c.site.replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/.*$/,''); return '<a href="'+esc(c.site)+'" target="_blank" rel="noopener" style="color:var(--blue,#5b9cff);font-size:0.8rem">'+esc(d)+'</a>'; }
+function esc(t){const d=document.createElement('div');d.textContent=t??'';return d.innerHTML;}
+const CH_TYPES=['topfreeapplications','toppaidapplications','topgrossingapplications'], CH_NAMES=['Ucretsiz','Ucretli','En Cok Hasilat'];
+const MET_KEY='sb_app_metrics';
+function metGet(){ let loc={}; try{ loc=JSON.parse(localStorage.getItem(MET_KEY))||{}; }catch(e){} const base=window.APP_METRICS||{}, out={}; new Set([...Object.keys(base),...Object.keys(loc)]).forEach(k=>out[k]={...(base[k]||{}),...(loc[k]||{})}); return out; }
+function metSet(id,k,v){ let m={}; try{ m=JSON.parse(localStorage.getItem(MET_KEY))||{}; }catch(e){} m[id]=m[id]||{}; v=String(v).trim(); if(v) m[id][k]=v; else delete m[id][k]; if(!Object.keys(m[id]).length) delete m[id]; try{ localStorage.setItem(MET_KEY,JSON.stringify(m)); }catch(e){} }
+function metInput(id,k,ph){ const v=(metGet()[id]||{})[k]||''; return '<input value="'+esc(v)+'" placeholder="'+ph+'" onchange="metSet(\''+id+'\',\''+k+'\',this.value)" style="width:110px;padding:0.4rem 0.55rem;background:var(--bg-input);border:1px solid var(--border);border-radius:0.4rem;color:var(--text);font-family:inherit;font-size:0.8rem">'; }
+function toRow(x){ return [x.id.attributes['im:id'],x['im:name'].label,x['im:artist'].label,x.category.attributes.label,(+x['im:price'].attributes.amount>0?x['im:price'].label:''),x['im:image'][0].label,(x.link&&x.link.attributes?x.link.attributes.href:x.id.label)]; }
+function combinedList(t){
+  const best={};
+  Object.entries(window.CHARTS_TR.lists).forEach(([k,rows])=>{ if(!k.startsWith(t+'|')) return;
+    rows.forEach((a,i)=>{ const b=best[a[0]]; if(!b||i<b.i) best[a[0]]={a,i}; }); });
+  return Object.values(best).sort((x,y)=>x.i-y.i).map(x=>{ const r=x.a.slice(); r[7]=x.i+1; return r; });
+}
+async function fetchList(c,t,g){
+  if(g==='ALL') return {rows:(window.CHARTS_TR?combinedList(t):[]),cached:true,combined:true};
+  if(c==='tr' && window.CHARTS_TR && (window.CHARTS_TR.lists[t+'|'+g]||[]).length) return {rows:window.CHARTS_TR.lists[t+'|'+g],cached:true};
+  try{
+    const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),8000);
+    const d=await (await fetch('https://itunes.apple.com/'+c+'/rss/'+t+'/limit=100'+(g?'/genre='+g:'')+'/json',{signal:ctl.signal})).json(); clearTimeout(tm);
+    let e=d.feed.entry||[]; e=Array.isArray(e)?e:[e]; if(e.length) return {rows:e.map(toRow),cached:false};
+  }catch(err){}
+  if(c==='tr' && window.CHARTS_TR) return {rows:window.CHARTS_TR.lists[t+'|'+g]||[],cached:true};
+  return {rows:[],cached:false};
+}
+const AD_KEY='sb_ads';
+function adGet(){ try{ return JSON.parse(localStorage.getItem(AD_KEY))||{}; }catch(e){ return {}; } }
+const AD_STATES=[['','Reklam? isaretle','var(--text-muted)','var(--border)'],['yes','Reklam veriyor','#2ecc71','#2ecc71'],['no','Reklam vermiyor','#e55','#e55']];
+function adCycle(btn){ const id=btn.dataset.id, m=adGet(); const cur=AD_STATES.findIndex(x=>x[0]===(m[id]||'')); const nx=AD_STATES[(cur+1)%3]; if(nx[0]) m[id]=nx[0]; else delete m[id]; try{ localStorage.setItem(AD_KEY,JSON.stringify(m)); }catch(e){} btn.outerHTML=adBadge(id); }
+function adBadge(id){ const st=AD_STATES.find(x=>x[0]===(adGet()[id]||''))||AD_STATES[0]; return '<button data-id="'+esc(id)+'" onclick="adCycle(this)" title="Tikla: durumu degistir" style="font-size:0.7rem;padding:0.15rem 0.55rem;border-radius:1rem;background:transparent;border:1px solid '+st[3]+';color:'+st[2]+';cursor:pointer;font-family:inherit">'+(st[0]==='yes'?'&#10003; ':st[0]==='no'?'&#10005; ':'')+st[1]+'</button>'; }
+function adCell(a,c){
+  const q=encodeURIComponent(c&&c.seller?c.seller:a[2]);
+  let dom=''; try{ dom=c&&c.site?new URL(c.site).hostname.replace(/^www\./,''):''; }catch(e){}
+  const meta='https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=TR&media_type=all&search_type=keyword_unordered&q='+q;
+  const goog='https://adstransparency.google.com/?region=TR'+(dom?'&domain='+encodeURIComponent(dom):'');
+  return '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem;margin-top:0.45rem">'+adBadge(a[0])
+    +'<a href="'+meta+'" target="_blank" rel="noopener" style="font-size:0.7rem;color:var(--text-muted)">Meta reklamlari &#8599;</a>'
+    +(dom?'<a href="'+goog+'" target="_blank" rel="noopener" style="font-size:0.7rem;color:var(--text-muted)">Google reklamlari &#8599;</a>':'')+'</div>';
+}
+function brandBtn(a){ return '<button class="act-btn" data-n="'+esc(a[1])+'" data-c="'+esc(a[3])+'" onclick="chartToBrand(this)">Marka Ekle</button>'; }
+function appHead(a){ return '<div style="display:flex;align-items:center;gap:0.6rem"><img src="'+esc(a[5])+'" width="36" height="36" style="border-radius:9px;flex-shrink:0"><div><a href="'+esc(a[6])+'" target="_blank" rel="noopener" style="color:var(--text);font-weight:700;text-decoration:none">'+esc(a[1])+'</a><div style="font-size:0.75rem;color:var(--text-muted)">'+esc(a[2])+' &middot; '+esc(a[4]||'Ucretsiz')+'</div></div></div>'; }
+function appCard(a){
+  if(!a) return '<span style="color:var(--text-muted)">-</span>';
+  const c=contacts?contacts[a[0]]:null;
+  return '<div style="min-width:230px">'+appHead(a)+'<div style="margin-top:0.5rem;font-size:0.78rem">'+siteCell(c)+'</div><div style="margin-top:0.3rem">'+contactCell(c)+'</div><div style="margin-top:0.5rem">'+brandBtn(a)+'</div></div>';
+}
+async function loadCharts(){
+  const c=document.getElementById('chCountry').value, g=document.getElementById('chGenre').value, sel=document.getElementById('chList').value;
+  const idx=sel==='all'?[0,1,2]:[+sel], single=sel!=='all';
+  document.getElementById('chHead').innerHTML=single
+    ? '<tr><th style="width:40px">#</th><th>Uygulama</th><th>Gelistirici</th><th>Kategori</th><th>Fiyat</th><th>Web Sitesi</th><th>Iletisim Mailleri</th><th>Aylik indirme</th><th>Aylik hasilat</th><th>Islem</th></tr>'
+    : '<tr><th style="width:40px">#</th>'+idx.map(i=>'<th>'+CH_NAMES[i]+'</th>').join('')+'</tr>';
+  const cols=single?10:4, body=document.getElementById('chBody'); body.innerHTML='<tr><td colspan="'+cols+'">Yukleniyor...</td></tr>';
+  await loadContacts();
+  const res=await Promise.all(idx.map(i=>fetchList(c,CH_TYPES[i],g)));
+  const f=document.getElementById('chFilter').value;
+  const keep=a=>{ const ct=contacts[a[0]]; if(f==='all') return true; if(!ct) return false; return f==='inf'?ct.influencer.some(m=>!FAKE_MAIL.test(m)):(ct.general.length+ct.influencer.length)>0; };
+  { const seen=new Set(), infF=new Set(), infA=new Set(), mailF=new Set();
+    res.forEach(r=>r.rows.forEach(a=>{ if(seen.has(a[0])) return; seen.add(a[0]); const ct=contacts[a[0]]; if(!ct) return;
+      if(ct.influencer.some(m=>!FAKE_MAIL.test(m))){ infA.add(a[0]); infF.add(ct.seller||a[2]); }
+      if(ct.influencer.length||ct.general.length) mailF.add(ct.seller||a[2]); }));
+    document.getElementById('stInfFirm').textContent=infF.size; document.getElementById('stInfApp').textContent=infA.size; document.getElementById('stMailFirm').textContent=mailF.size; }
+  const lists=res.map(r=>r.rows.map((a,i)=>({a,rank:a[7]?a[7]+' (kategori)':i+1})).filter(x=>keep(x.a))), n=Math.max(0,...lists.map(l=>l.length));
+  let h='';
+  for(let i=0;i<n;i++){
+    if(single){ const a=lists[0][i].a, ct=contacts[a[0]];
+      h+='<tr style="vertical-align:top"><td><strong>'+lists[0][i].rank+'</strong></td><td>'+appHead(a)+'</td><td>'+esc(a[2])+'</td><td>'+esc(a[3])+'</td><td>'+esc(a[4]||'Ucretsiz')+'</td><td>'+siteCell(ct)+'</td><td style="min-width:220px">'+contactCell(ct)+'</td><td>'+metInput(a[0],'dl','100K-500K')+'</td><td>'+metInput(a[0],'rev','$1M-$10M')+'</td><td>'+brandBtn(a)+'</td></tr>';
+    } else h+='<tr style="vertical-align:top"><td><strong>'+(f==='all'?i+1:'')+'</strong></td>'+lists.map(l=>'<td>'+(l[i]?(f==='all'?'':'<div style="font-size:0.72rem;color:var(--gold);font-weight:700;margin-bottom:0.3rem">#'+l[i].rank+'</div>')+appCard(l[i].a):appCard(null))+'</td>').join('')+'</tr>';
+  }
+  if(g==='ALL'&&c!=='tr') h='';
+  body.innerHTML=h||'<tr><td colspan="'+cols+'">'+(g==='ALL'&&c!=='tr'?'Birlesik liste sadece Turkiye icin var.':'Sonuc yok. Bu ulke icin canli veri alinamadi; Turkiye secerek kayitli listeyi gorebilirsiniz.')+'</td></tr>';
+  document.getElementById('chCount').textContent=(f==='all'?n+' sira':lists.reduce((t,l)=>t+l.length,0)+' uygulama')+(res.some(r=>r.cached)?' (kayitli liste: '+window.CHARTS_TR.date+')':'');
+  document.getElementById('chTitle').textContent='Ilk 200 - '+(single?CH_NAMES[+sel]+' / ':'')+document.getElementById('chGenre').selectedOptions[0].text;
+}
+function chartToBrand(btn){
+  document.getElementById('newBrandName').value=btn.dataset.n;
+  document.getElementById('newBrandSector').value=btn.dataset.c;
+  addBrand(); btn.textContent='Eklendi'; btn.disabled=true;
+}
 function addBrand() {
   const name = document.getElementById('newBrandName').value.trim();
   const sector = document.getElementById('newBrandSector').value.trim() || '-';
@@ -574,4 +801,118 @@ function updateBrandCount() {
   document.getElementById('brandCount').textContent = c;
   document.getElementById('brandBadge').textContent = c + ' marka';
 }
+
+const CR_SEED=[{cName:'Ibrahim Dursun',cUser:'@ibrahiimdursun',cCat:'Eglence / Komedi',cCats:'Eglence / Komedi|Cocuk / Egitim|Yasam Tarzi',cAppAccess:'1',cMail:'ibrahimdursun206@gmail.com',cIg:'464000',cIgU:'ibrahiimdursun',cEr:'',cLike:'',cCom:'',cReach:'',cTt:'2000000',cTtU:'ibrahimduursunn',cTtLikes:'74900000',cYt:'722000',cYtU:'ibrahimdursunn',cYtVid:'380'}];
+function crMergeSeed(list){ CR_SEED.forEach(sd=>{ let c=list.find(x=>(x.cName||'').toLocaleLowerCase('tr')===sd.cName.toLocaleLowerCase('tr')); if(!c){ list.push({...sd}); return; } Object.keys(sd).forEach(k=>{ if(c[k]===undefined||c[k]==='') c[k]=sd[k]; }); }); return list; }
+function crCats(c){ return (c.cCats||c.cCat||'').split('|').map(x=>x.trim()).filter(Boolean).slice(0,3); }
+function slugify(n){ return (n||'').toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9]/g,''); }
+const CR_KEY='sb_creators';
+const CR_FIELDS=['cName','cUser','cCats','cMail','cIg','cIgU','cEr','cLike','cCom','cReach','cTt','cTtU','cTtLikes','cYt','cYtU','cYtVid'];
+let crEditIdx=-1;
+function crLoad(){ let d=null; try{ d=JSON.parse(localStorage.getItem(CR_KEY)); }catch(e){} if(!Array.isArray(d)) d=[]; return crMergeSeed(d); }
+function crSave(list){ try{ localStorage.setItem(CR_KEY,JSON.stringify(list)); }catch(e){} }
+function fmtN(v){ if(v===''||v==null||isNaN(+v)) return '<span style="color:var(--text-muted)">-</span>'; v=+v; return v>=1e6?(v/1e6).toFixed(1).replace('.0','')+'M':v>=1e3?(v/1e3).toFixed(1).replace('.0','')+'K':String(v); }
+function crRow(icon,label,val,color){ return '<div style="display:flex;align-items:center;justify-content:space-between;padding:0.55rem 0;border-bottom:1px solid var(--border)"><span style="display:flex;align-items:center;gap:0.5rem;font-size:0.85rem"><span style="width:22px;height:22px;border-radius:6px;background:'+color+';display:inline-flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:800;color:#fff">'+icon+'</span>'+label+'</span><strong>'+val+'</strong></div>'; }
+function renderCreators(){
+  const list=crLoad(); const el=document.getElementById('creatorCards'); if(!el) return;
+  el.innerHTML=list.map((c,i)=>{
+    const ini=(c.cName||'?').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    const total=['cIg','cTt','cYt'].reduce((t,k)=>t+(+c[k]||0),0);
+    return '<div class="card" style="padding:1.25rem">'
+      +'<div style="display:flex;align-items:center;gap:0.8rem">'+(c.cPhoto?'<img src="'+esc(c.cPhoto)+'" alt="" style="width:52px;height:52px;border-radius:50%;object-fit:cover">':'<div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff">'+esc(ini)+'</div>')+''
+      +'<div style="flex:1"><div style="font-weight:800;font-size:1.05rem">'+esc(c.cName)+'</div><div style="font-size:0.8rem;color:var(--text-muted)">'+esc(c.cUser||'@-')+(crCats(c).length?' &middot; '+esc(crCats(c).join(', ')):'')+'</div></div>'
+      +'<div style="text-align:right"><div style="font-size:1.2rem;font-weight:800;color:var(--gold)">'+(total?fmtN(total):'-')+'</div><div style="font-size:0.65rem;color:var(--text-muted)">TOPLAM KITLE</div></div></div>'
+      +'<div style="margin-top:1rem;padding:0.8rem;border:1px solid var(--border);border-radius:0.6rem">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem"><span style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;color:var(--text-muted)">INSTAGRAM &middot; META ETKILESIM</span><span style="font-size:0.65rem;padding:0.1rem 0.5rem;border-radius:1rem;border:1px solid var(--border);color:var(--text-muted)">Manuel</span></div>'
+      +crRow('IG','Takipci'+(c.cIgU?' <span style="color:var(--text-muted);font-size:0.75rem">@'+esc(c.cIgU)+'</span>':''),fmtN(c.cIg),'#d6249f')+crRow('%','Etkilesim orani',(c.cEr!==''&&c.cEr!=null?esc(c.cEr)+'%':'<span style="color:var(--text-muted)">-</span>'),'#7b3fe4')
+      +crRow('&#9829;','Ort. begeni',fmtN(c.cLike),'#e1306c')+crRow('&#9998;','Ort. yorum',fmtN(c.cCom),'#f77737')+crRow('&#9673;','Ort. erisim',fmtN(c.cReach),'#405de6')+'</div>'
+      +'<div style="margin-top:0.6rem">'+crRow('TT','TikTok takipci'+(c.cTtU?' <span style="color:var(--text-muted);font-size:0.75rem">@'+esc(c.cTtU)+'</span>':''),fmtN(c.cTt),'#111')+(c.cTtLikes?crRow('&#9829;','TikTok toplam begeni',fmtN(c.cTtLikes),'#111'):'')+crRow('YT','YouTube abone'+(c.cYtU?' <span style="color:var(--text-muted);font-size:0.75rem">@'+esc(c.cYtU)+'</span>':''),fmtN(c.cYt),'#ff0000')+(c.cYtVid?crRow('&#9654;','YouTube video',fmtN(c.cYtVid),'#ff0000'):'')+'</div>'
+      +(c.cMail?'<div style="margin-top:0.7rem;font-size:0.8rem"><span style="color:var(--text-muted)">Iletisim: </span><a href="mailto:'+esc(c.cMail)+'" style="color:var(--text)">'+esc(c.cMail)+'</a></div>':'')
+      +'<div style="margin-top:0.8rem;font-size:0.8rem"><span style="color:var(--text-muted)">Profil: </span><a target="_blank" rel="noopener" style="color:var(--gold);font-weight:700" href="'+(location.protocol==='file:'||location.hostname==='localhost'?'profile.html?u=':'/')+slugify(c.cName)+'">socialboom.co/'+slugify(c.cName)+'</a></div>'+'<label style="display:flex;align-items:center;gap:0.5rem;margin-top:0.9rem;padding:0.6rem 0.7rem;border:1px solid '+(c.cAppAccess?'var(--gold)':'var(--border)')+';border-radius:0.5rem;font-size:0.8rem;cursor:pointer"><input type="checkbox" '+(c.cAppAccess?'checked':'')+' onchange="setAppAccess('+i+',this.checked)"><span><strong>Reklam is birligi yetkisi</strong><br><span style="color:var(--text-muted);font-size:0.72rem">Creator panelinde uygulama iletisim maillerini gorur</span></span></label>'+'<div style="display:flex;gap:0.4rem;margin-top:0.9rem"><button class="act-btn" onclick="editCreator('+i+')">Duzenle</button><button class="act-btn" style="color:var(--red)" onclick="delCreator('+i+')">Sil</button></div></div>';
+  }).join('');
+}
+function resetCreatorForm(){ CR_FIELDS.forEach(f=>document.getElementById(f).value=''); crEditIdx=-1; document.getElementById('cFormTitle').textContent='Yeni Fenomen Karti'; }
+function saveCreator(){ const c={}; CR_FIELDS.forEach(f=>c[f]=document.getElementById(f).value.trim()); if(!c.cName) return; c.cCats=c.cCats.split('|').map(x=>x.trim()).filter(Boolean).slice(0,3).join('|'); c.cCat=c.cCats.split('|')[0]||''; const old=crEditIdx>=0?crLoad()[crEditIdx]:null; if(old&&old.cPhoto) c.cPhoto=old.cPhoto; if(old) c.cAppAccess=old.cAppAccess||'';
+  const list=crLoad(); if(crEditIdx>=0) list[crEditIdx]=c; else list.unshift(c); crSave(list); resetCreatorForm(); renderCreators(); }
+function editCreator(i){ const c=crLoad()[i]; CR_FIELDS.forEach(f=>document.getElementById(f).value=c[f]||''); crEditIdx=i; document.getElementById('cFormTitle').textContent=c.cName+' - Duzenle'; document.getElementById('page-havuz').scrollIntoView({behavior:'smooth'}); }
+function setAppAccess(i,on){ const list=crLoad(); list[i].cAppAccess=on?'1':'0'; crSave(list); renderCreators(); }
+function exportCreators(){
+  const out=crLoad().map(c=>({slug:slugify(c.cName),name:c.cName,handle:c.cUser||'',categories:(c.cCats||c.cCat||'').split('|').filter(Boolean).slice(0,3),email:c.cMail||'',photo:c.cPhoto||'',
+    platforms:{instagram:{user:c.cIgU||'',followers:+c.cIg||0},youtube:{user:c.cYtU||'',followers:+c.cYt||0,videos:+c.cYtVid||0},tiktok:{user:c.cTtU||'',followers:+c.cTt||0,likes:+c.cTtLikes||0}},works:(()=>{ try{ return JSON.parse(c.cWorks||'[]'); }catch(e){ return []; } })()}));
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'})); a.download='creators.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function delCreator(i){ const list=crLoad(); if(!confirm(list[i].cName+' silinsin mi?')) return; list.splice(i,1); crSave(list); renderCreators(); }
+renderCreators();
+
+function toggleSidebar(){
+  if(window.matchMedia('(max-width: 768px)').matches){ document.body.classList.toggle('sb-open'); return; }
+  const c=document.body.classList.toggle('sb-collapsed'); try{ localStorage.setItem('sb_collapsed',c?'1':''); }catch(e){}
+}
+try{ if(localStorage.getItem('sb_collapsed')) document.body.classList.add('sb-collapsed'); }catch(e){}
+document.querySelectorAll('.sidebar .nav-item').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('sb-open')));
+
+const TM_TPL='sb_tm_tpl', TM_ST='sb_tm_status';
+const TM_DEF={from:'SocialBoom Ajans',reply:'',subj:'{uygulama} icin influencer is birligi',body:'Merhaba {firma} ekibi,\n\n{uygulama} uygulamanizi Turkiye App Store listelerinde gorduk. SocialBoom olarak {kategori} alaninda Turkiye\'deki creator\'larla markalari bulusturan bir ajansiz.\n\nInstagram, TikTok ve YouTube\'da toplam milyonlarca takipcisi olan creator agimizla {uygulama} icin reklam ve is birligi kampanyalari planlayabiliriz. Uygunsaniz kisa bir gorusme ayarlayalim.\n\nSaygilarimizla,\nSocialBoom Ajans\nsocialboom.co',opt:'Bu e-postayi tekrar almak istemiyorsaniz "LISTEDEN CIKAR" yazarak yanitlamaniz yeterlidir.'};
+let tmRows=null, tmSel=new Set(), tmShow=60;
+function tmTpl(){ try{ return {...TM_DEF,...(JSON.parse(localStorage.getItem(TM_TPL))||{})}; }catch(e){ return {...TM_DEF}; } }
+function tmStatus(){ try{ return JSON.parse(localStorage.getItem(TM_ST))||{}; }catch(e){ return {}; } }
+function tmInit(){ rsLoad();
+  const t=tmTpl(); tmFrom.value=t.from; tmReply.value=t.reply; tmSubj.value=t.subj; tmBody.value=t.body; tmOpt.value=t.opt;
+  if(!tmRows){
+    if(!(window.APP_CONTACTS&&window.CHARTS_TR)){ document.getElementById('tmBody2').innerHTML='<tr><td colspan="6">Veri yuklenemedi.</td></tr>'; return; }
+    const best={}; Object.values(window.CHARTS_TR.lists).forEach(rows=>rows.forEach((a,i)=>{ const b=best[a[0]]; if(!b||i<b.i) best[a[0]]={a,i}; }));
+    tmRows=Object.values(best).map(x=>{ const c=window.APP_CONTACTS[x.a[0]]; if(!c) return null; const inf=sortMails(c.influencer,c), gen=sortMails(c.general,c); const to=inf[0]||gen[0]; if(!to) return null;
+      return {id:x.a[0],app:x.a[1],firm:c.seller||x.a[2],cat:x.a[3],to,inf:inf.length>0,rank:x.i}; }).filter(Boolean).sort((p,q)=>p.rank-q.rank);
+    const cats=[...new Set(tmRows.map(r=>r.cat).filter(Boolean))].sort(); tmC.innerHTML='<option value="">Tum kategoriler</option>'+cats.map(x=>'<option>'+esc(x)+'</option>').join('');
+  }
+  tmRender();
+}
+function tmSaveTpl(){ const t={from:tmFrom.value.trim(),reply:tmReply.value.trim(),subj:tmSubj.value,body:tmBody.value,opt:tmOpt.value.trim()}; try{ localStorage.setItem(TM_TPL,JSON.stringify(t)); }catch(e){} tmTplMsg.textContent='Kaydedildi.'; setTimeout(()=>tmTplMsg.textContent='',1500); }
+function tmFiltered(){ const q=tmQ.value.trim().toLocaleLowerCase('tr'), f=tmF.value, cat=tmC.value, st=tmS.value, S=tmStatus();
+  return tmRows.filter(r=>(f!=='inf'||r.inf)&&(!cat||r.cat===cat)&&(!st||(st==='sent'?S[r.to]:!S[r.to]))&&(!q||(r.app+' '+r.firm+' '+r.to).toLocaleLowerCase('tr').includes(q))); }
+function tmRender(){
+  if(!tmRows) return; const rows=tmFiltered(), S=tmStatus(), firms=new Set(rows.map(r=>r.firm)).size;
+  tmCount.textContent=rows.length+' alici, '+firms+' firma'; tmSelInfo.textContent=tmSel.size+' secili';
+  tmBody2.innerHTML=rows.slice(0,tmShow).map(r=>'<tr><td><input type="checkbox" '+(tmSel.has(r.id)?'checked':'')+' onchange="tmToggle(\''+r.id+'\',this.checked)"></td><td><strong>'+esc(r.app)+'</strong></td><td>'+esc(r.firm)+'</td><td>'+esc(r.cat)+'</td><td>'+esc(r.to)+(r.inf?' <span style="color:var(--gold);font-size:0.7rem;font-weight:700">INF</span>':'')+'</td><td>'+(S[r.to]?'<span class="status status-approved">Gonderildi '+esc(S[r.to])+'</span>':'<span style="color:var(--text-muted);font-size:0.8rem">-</span>')+'</td></tr>').join('')||'<tr><td colspan="6">Bu filtrede alici yok.</td></tr>';
+  tmMore.innerHTML=rows.length>tmShow?'<button class="act-btn" onclick="tmShow+=100;tmRender()">Daha fazla goster ('+(rows.length-tmShow)+')</button>':'';
+}
+function tmToggle(id,on){ on?tmSel.add(id):tmSel.delete(id); tmSelInfo.textContent=tmSel.size+' secili'; }
+function tmSelAll(on){ if(on) tmFiltered().forEach(r=>tmSel.add(r.id)); else tmSel.clear(); tmRender(); }
+function tmFill(str,r){ return str.replace(/\{uygulama\}/g,r.app).replace(/\{firma\}/g,r.firm).replace(/\{kategori\}/g,r.cat||'mobil uygulama'); }
+function tmMsg(r){ const t=tmTpl(); return {subject:tmFill(t.subj,r), body:tmFill(t.body,r)+(t.opt?'\n\n--\n'+t.opt:'')}; }
+function tmPreview(){ const r=tmRows.find(x=>tmSel.has(x.id))||tmFiltered()[0]; if(!r) return; tmSaveTpl(); const m=tmMsg(r); tmPrev.style.display=''; tmPrev.textContent='Kime: '+r.to+'\nKonu: '+m.subject+'\n\n'+m.body; }
+function tmCsv(){ const rows=tmRows.filter(r=>tmSel.has(r.id)); const list=rows.length?rows:tmFiltered(); const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const csv='email,uygulama,firma,kategori,konu,mesaj\n'+list.map(r=>{ const m=tmMsg(r); return [r.to,r.app,r.firm,r.cat,m.subject,m.body].map(q).join(','); }).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'})); a.download='socialboom-alicilar.csv'; a.click(); }
+let tmQ_=[];
+function tmSend(){ tmSaveTpl(); const t=tmTpl(); if(!t.from||!t.reply){ alert('Gonderen adi ve yanit e-postasi zorunlu.'); return; }
+  tmQ_=tmRows.filter(r=>tmSel.has(r.id)); if(!tmQ_.length){ alert('Once alici secin.'); return; }
+  tmDrawQueue(); }
+function tmDrawQueue(){ const S=tmStatus(); const left=tmQ_.filter(r=>!S[r.to]);
+  tmQueue.style.display=''; tmQueue.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem"><strong>Gonderim kuyrugu: '+(tmQ_.length-left.length)+'/'+tmQ_.length+' gonderildi</strong><button class="act-btn" onclick="tmQueue.style.display=\'none\'">Kapat</button></div>'
+   +'<p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.6rem">Her alici icin kisisellestirilmis mail, e-posta programinda (Gmail / Mail) hazir acilir; Gonder\'e basan sizsiniz. Gonderdikten sonra listede otomatik "Gonderildi" isaretlenir.</p>'
+   +left.slice(0,8).map(r=>{ const m=tmMsg(r); return '<div style="display:flex;align-items:center;gap:0.6rem;padding:0.45rem 0;border-bottom:1px solid var(--border);font-size:0.82rem"><span style="flex:1"><strong>'+esc(r.app)+'</strong> &middot; '+esc(r.to)+'</span><a class="act-btn" target="_blank" rel="noopener" onclick="tmMark(\''+esc(r.to)+'\')" href="https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(r.to)+'&su='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body)+'">Gmail\'de ac</a><a class="act-btn" onclick="tmMark(\''+esc(r.to)+'\')" href="mailto:'+encodeURIComponent(r.to)+'?subject='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body)+'">Mail uygulamasi</a></div>'; }).join('')
+   +(left.length>8?'<div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.5rem">+'+(left.length-8)+' alici daha (gonderdikce siradakiler gelir)</div>':'')
+   +(!left.length?'<div style="color:var(--green,#2ecc71);font-weight:700">Tum secili alicilara gonderildi.</div>':''); }
+function tmMark(to){ const S=tmStatus(); S[to]=new Date().toLocaleDateString('tr-TR'); try{ localStorage.setItem(TM_ST,JSON.stringify(S)); }catch(e){} setTimeout(()=>{ tmDrawQueue(); tmRender(); },300); }
+
+let rsStopFlag=false;
+function rsSave(){ try{ localStorage.setItem('sb_rs_test',rsTest.value.trim()); sessionStorage.setItem('sb_rs_token',rsToken.value); }catch(e){} }
+function rsLoad(){ try{ rsTest.value=localStorage.getItem('sb_rs_test')||''; rsToken.value=sessionStorage.getItem('sb_rs_token')||''; }catch(e){} }
+async function rsPost(to,subject,text){ const t=tmTpl();
+  const r=await fetch('api/send.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:rsToken.value,to,subject,text,reply_to:t.reply,from_name:t.from})});
+  let d={}; try{ d=await r.json(); }catch(e){ d={ok:false,error:'Sunucu yaniti okunamadi ('+r.status+'). api/send.php yuklu mu?'}; } return d; }
+async function rsTestSend(){ rsSave(); tmSaveTpl(); const to=rsTest.value.trim(); if(!to){ rsMsg.textContent='Test alicisini yaz.'; return; }
+  const r=tmRows&&(tmRows.find(x=>tmSel.has(x.id))||tmFiltered()[0]); if(!r){ rsMsg.textContent='Liste yuklenmedi.'; return; }
+  const m=tmMsg(r); rsMsg.textContent='Gonderiliyor...';
+  try{ const d=await rsPost(to,'[TEST] '+m.subject,m.body); rsMsg.textContent=d.ok?'Test maili gonderildi: '+to+' ('+r.app+' ornegiyle)':'Hata: '+d.error; rsState.textContent=d.ok?'Bagli':'Hata'; }catch(e){ rsMsg.textContent='Sunucuya ulasilamadi. Site sunucuda degil ya da api/send.php yuklu degil.'; rsState.textContent='Bagli degil'; } }
+async function rsBulk(){ rsSave(); tmSaveTpl(); const t=tmTpl(); if(!t.from||!t.reply){ alert('Gonderen adi ve yanit e-postasi zorunlu.'); return; }
+  const S=tmStatus(); const q=tmRows.filter(r=>tmSel.has(r.id)&&!S[r.to]); if(!q.length){ rsMsg.textContent='Gonderilmemis secili alici yok.'; return; }
+  if(!confirm(q.length+' aliciya Resend uzerinden mail gonderilecek. Devam?')) return;
+  rsStopFlag=false; rsStop.style.display=''; let ok=0, bad=0;
+  for(const r of q){ if(rsStopFlag) break; const m=tmMsg(r);
+    try{ const d=await rsPost(r.to,m.subject,m.body); if(d.ok){ ok++; const S2=tmStatus(); S2[r.to]=new Date().toLocaleDateString('tr-TR'); try{ localStorage.setItem(TM_ST,JSON.stringify(S2)); }catch(e){} } else { bad++; if(/anahtar|limit|config/i.test(d.error||'')){ rsMsg.textContent='Durdu: '+d.error; break; } } }
+    catch(e){ rsMsg.textContent='Sunucuya ulasilamadi.'; break; }
+    rsMsg.textContent=ok+' gonderildi, '+bad+' hata / '+q.length; tmRender(); await new Promise(res=>setTimeout(res,700)); }
+  rsStop.style.display='none'; tmRender(); }
 </script>

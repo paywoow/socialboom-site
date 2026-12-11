@@ -1,0 +1,5 @@
+DirectoryIndex index.html
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-z0-9._-]{2,40})/?$ profile.html?u=$1 [L,QSA]

@@ -1,0 +1,4 @@
+api/config.php
+api/sent.log
+tools/*.log
+tools/*.json
